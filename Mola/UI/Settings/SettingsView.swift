@@ -5,7 +5,7 @@ enum SettingsWindow {
 }
 
 enum SettingsPage: String, CaseIterable, Identifiable {
-    case general, breaks, workHours, exercises, statistics, system
+    case general, breaks, workHours, exercises, statistics, system, about
     var id: String { rawValue }
 
     var title: LocalizedStringResource {
@@ -16,6 +16,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .exercises: "Egzersizler"
         case .statistics: "İstatistik"
         case .system: "Sistem"
+        case .about: "Hakkında"
         }
     }
 
@@ -27,6 +28,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .exercises: "Mola ekranında gösterilen öneriler."
         case .statistics: "Bugün, son 7 gün ve serin."
         case .system: "Otomatik başlatma ve boşta kalma algılama."
+        case .about: "Sürüm ve geliştirici."
         }
     }
 
@@ -38,6 +40,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .exercises: "figure.cooldown"
         case .statistics: "chart.bar.fill"
         case .system: "macwindow"
+        case .about: "info.circle.fill"
         }
     }
 
@@ -49,6 +52,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .exercises: ColorTheme.sunset.colors
         case .statistics: ColorTheme.mint.colors
         case .system: ColorTheme.rose.colors
+        case .about: Brand.colors
         }
     }
 }
@@ -85,6 +89,7 @@ struct SettingsView: View {
                     case .exercises: ExercisesSettingsPage()
                     case .statistics: StatisticsSettingsPage()
                     case .system: SystemSettingsPage()
+                    case .about: AboutSettingsPage()
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -469,8 +469,7 @@ struct SystemSettingsPage: View {
                 }
             }
 
-            Section("Hakkında") {
-                LabeledContent("Sürüm", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
+            Section("Uygulama") {
                 Picker(selection: $language) {
                     Text("Sistem dili").tag(AppLanguage.system)
                     Text(verbatim: "Türkçe").tag(AppLanguage.turkish)
@@ -498,6 +497,69 @@ struct SystemSettingsPage: View {
         }
         .formStyle(.grouped)
         .onAppear { loginItem.refresh() }
+    }
+}
+
+// MARK: - Hakkında
+
+struct AboutSettingsPage: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 112, height: 112)
+                    .shadow(color: Brand.colors[1].opacity(0.35), radius: 18, y: 8)
+
+                VStack(spacing: 4) {
+                    Text(verbatim: "Mola")
+                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                    Text("Düzenli molalar için küçük bir yardımcı.")
+                        .font(.system(size: 13.5))
+                        .foregroundStyle(.secondary)
+                }
+
+                VStack(spacing: 0) {
+                    row("Sürüm") {
+                        Text(verbatim: AppInfo.version)
+                    }
+                    Divider().padding(.leading, 16)
+                    row("Build") {
+                        Text(verbatim: AppInfo.build).monospacedDigit()
+                    }
+                    Divider().padding(.leading, 16)
+                    row("GitHub") {
+                        Link(destination: AppInfo.githubURL) {
+                            HStack(spacing: 4) {
+                                Text(verbatim: AppInfo.githubLabel)
+                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .bold))
+                            }
+                        }
+                    }
+                }
+                .frame(maxWidth: 440)
+                .glassCard(cornerRadius: 18)
+
+                Text("\(AppInfo.developer) tarafından geliştirildi")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
+        }
+    }
+
+    private func row<Value: View>(_ title: LocalizedStringKey, @ViewBuilder value: () -> Value) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            value().foregroundStyle(.secondary)
+        }
+        .font(.system(size: 13.5))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
     }
 }
 

@@ -23,6 +23,28 @@
         }
       }
     },
+    "%@ tarafından geliştirildi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwickelt von %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developed by %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarafından geliştirildi"
+          }
+        }
+      }
+    },
     "%@ · %lld sn sonra": {
       "localizations": {
         "de": {
@@ -915,6 +937,28 @@
         }
       }
     },
+    "Build": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
+          }
+        }
+      }
+    },
     "Bütün istatistikler silinsin mi?": {
       "localizations": {
         "de": {
@@ -1131,6 +1175,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duraklatıldı"
+          }
+        }
+      }
+    },
+    "Düzenli molalar için küçük bir yardımcı.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein kleiner Helfer für regelmäßige Pausen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A small helper for regular breaks."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenli molalar için küçük bir yardımcı."
           }
         }
       }
@@ -1395,6 +1461,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Girişte otomatik başlat"
+          }
+        }
+      }
+    },
+    "GitHub": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub"
           }
         }
       }
@@ -2983,6 +3071,28 @@
         }
       }
     },
+    "Sürüm ve geliştirici.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version und Entwickler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version and developer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm ve geliştirici."
+          }
+        }
+      }
+    },
     "Sıfırla": {
       "localizations": {
         "de": {
@@ -3133,6 +3243,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uyarı süresi"
+          }
+        }
+      }
+    },
+    "Uygulama": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama"
           }
         }
       }

@@ -6,9 +6,11 @@ set -e
 cd "$(dirname "$0")/.."
 
 xcodegen generate --quiet
+# Build numarası: commit sayısı (git yoksa 1).
+BUILD_NUMBER=$(git rev-list --count HEAD 2>/dev/null || echo 1)
 xcodebuild -project Mola.xcodeproj -scheme Mola -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build/dist-build \
-  ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO -quiet build
+  ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" -quiet build
 
 APP="build/dist-build/Build/Products/Release/Mola.app"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")

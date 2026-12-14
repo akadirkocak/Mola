@@ -535,6 +535,7 @@ private struct SettingsDetailPreview: View {
             case .exercises: ExercisesSettingsPage()
             case .statistics: StatisticsSettingsPage()
             case .system: SystemSettingsPage()
+            case .about: AboutSettingsPage()
             }
         }
         .background(.background)
