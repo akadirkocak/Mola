@@ -1,62 +1,57 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Mola icon">
-</p>
-
-<h1 align="center">Mola</h1>
-
-<p align="center">
-  A small, native macOS menu bar app that reminds you to rest your eyes and get moving.<br>
-  <sub>"Mola" is Turkish for "break".</sub>
+  <img src="docs/hero.jpg" alt="Mola: rest your eyes, get moving. A native break reminder for the macOS menu bar.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/akadirkocak/Mola/releases/latest"><b>Download the latest version</b></a>
+  <a href="https://github.com/akadirkocak/Mola/releases/latest"><img src="https://img.shields.io/github/v/release/akadirkocak/Mola?label=download&color=5b4bff" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-26%2B-111111?logo=apple&logoColor=white" alt="macOS 26 or later">
+  <img src="https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-555555" alt="Universal: Apple silicon and Intel">
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20DE%20%C2%B7%20TR-2ea44f" alt="English, German, Turkish">
+  <img src="https://img.shields.io/badge/price-free-2ea44f" alt="Free">
 </p>
 
 <p align="center">
-  <img src="docs/menu.png" width="250" alt="Menu bar panel">
-  &nbsp;&nbsp;
-  <img src="docs/popup.png" width="285" alt="Break popup">
+  <a href="https://github.com/akadirkocak/Mola/releases/latest"><b>Download Mola for macOS</b></a>
 </p>
+
+---
+
+Hours at a desk go by without a pause. Mola sits in your menu bar, counts down to your next break and reminds you: every 20 minutes to rest your eyes, every 50 minutes to stand up and move. Then it gets out of your way. "Mola" is Turkish for "break".
+
+## Features
+
+| | |
+| --- | --- |
+| **Menu bar countdown**<br>The icon shows the time until your next break. One click opens a panel with progress for each break, pause options and today's numbers. | **Breaks your way**<br>Eye break every 20 minutes for 20 seconds, movement break every 50 minutes for 5 minutes. Change either one, or add your own, such as "drink water". |
+| **A heads-up, not a surprise**<br>A small notice appears 30 seconds before each break. Skip, snooze for 5 or 10 minutes, or finish early. Strict mode removes all three. | **Something to do**<br>Each break suggests a different exercise for your eyes or your body, from a list you can edit. |
+| **Knows when you are away**<br>Idle time counts as a break. Timers stop while the screen is locked or the Mac sleeps, and reminders can be limited to your working hours. | **Statistics and streak**<br>Breaks taken, skipped and snoozed today, a chart of the last 7 days and your streak of consecutive days. |
+| **Three languages**<br>English, German and Turkish. Mola follows the system language. | **Native and light**<br>Written in SwiftUI. Light and dark mode, and a "reduce animations" switch that also respects the system setting. |
+
+## Three ways to be reminded
 
 <p align="center">
-  <img src="docs/overlay.jpg" width="640" alt="Full-screen break">
+  <img src="docs/reminders.jpg" alt="Banner, popup and full-screen reminders">
 </p>
 
-## What it does
+Choose a style for each break type: a banner that stays out of the way, a compact popup, or a full-screen overlay when you really want to stop.
 
-- **Lives in the menu bar.** The icon shows the time until your next break. The panel has a big "take a break now" button, per-break progress, pause options (30 min, 1 hour, until tomorrow) and today's numbers.
-- **Two breaks out of the box, both fully adjustable.**
-  - Eye break: every 20 minutes for 20 seconds (the 20-20-20 rule).
-  - Movement break: every 50 minutes for 5 minutes.
-  - Add your own, for example "drink water".
-- **Three ways to remind you:** a small banner, a compact popup, or a blurred full-screen overlay.
-- **A heads-up before each break**, plus Skip, Snooze (5 or 10 minutes) and Done. Optional strict mode removes all three.
-- **A different exercise suggestion each time**, from a list you can edit.
-- **Stays out of the way.** Idle time counts as a break, timers stop while the screen is locked or the Mac sleeps, and reminders can be limited to your working hours.
-- **Statistics:** breaks taken, skipped and snoozed today, a 7-day chart and your streak.
-- **Turkish, German and English.** Follows the system language; other languages fall back to English.
-- Light and dark mode, and a "reduce animations" switch that also respects the system setting.
+## Settings and statistics
 
 <p align="center">
-  <img src="docs/warning.png" width="390" alt="Break coming up">
-  <br>
-  <img src="docs/banner.png" width="420" alt="Banner break">
+  <img src="docs/settings-breaks.png" width="49%" alt="Break settings">
+  <img src="docs/settings-statistics.png" width="49%" alt="Statistics">
 </p>
-
-## Requirements
-
-- macOS 26 or later
-- Apple silicon or Intel Mac
 
 ## Install
 
 1. Download `Mola-1.0.dmg` from the [latest release](https://github.com/akadirkocak/Mola/releases/latest).
 2. Open the DMG and drag **Mola** onto **Applications**.
-3. Open Mola from Applications. macOS will block it the first time, because the app is not notarized by Apple.
+3. Open Mola from Applications. macOS blocks it the first time, because the app is not notarized by Apple.
 4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. This is needed only once.
 
 Mola then appears in the menu bar. To start it automatically, turn on **Launch at login** under Settings → System.
+
+**Requirements:** macOS 26 or later, on an Apple silicon or Intel Mac.
 
 ## Privacy
 
@@ -67,6 +62,11 @@ Mola does not connect to the internet and collects no data. Settings and statist
 Quit Mola, then delete it from Applications. Settings are stored under the identifier `app.mola.Mola`, statistics in `~/Library/Application Support/Mola`.
 
 ## Build from source
+
+<details>
+<summary>Requirements, commands and project layout</summary>
+
+<br>
 
 You need Xcode (developed with Xcode 27.2) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
@@ -93,7 +93,10 @@ Scripts/check_strings.py                                                    # fi
 | `Mola/UI` | Menu bar panel, break windows, settings, theme |
 | `Mola/Resources` | String Catalog (tr, de, en) and app icon |
 
-The screenshots on this page are rendered by `--snapshot`, so the glass blur behind the panels is not visible in them.
+The images on this page are produced by the app itself:
+`Mola --sandbox --showcase <dir> -AppleLanguages "(en)"`.
+
+</details>
 
 ## Terms
 

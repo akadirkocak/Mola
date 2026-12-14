@@ -38,6 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppState.shared.start()
         #if DEBUG
         DebugTools.runScriptIfRequested()
+        Showcase.runIfRequested()
         #endif
     }
 

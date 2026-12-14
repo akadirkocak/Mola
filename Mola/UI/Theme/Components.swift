@@ -195,6 +195,28 @@ struct BehindWindowBlur: NSViewRepresentable {
     }
 }
 
+/// Panelin arkasındaki bulanıklık. Normalde pencerenin arkasını (masaüstünü) bulanıklaştırır.
+/// Tanıtım görüntüleri alınırken (`inWindowGlass`) masaüstü görüntüye girmesin diye
+/// yerine yarı saydam düz bir dolgu çizilir.
+struct PanelBlur: View {
+    var material: NSVisualEffectView.Material = .hudWindow
+    var cornerRadius: CGFloat = 0
+    @Environment(\.inWindowGlass) private var inWindowGlass
+
+    var body: some View {
+        if inWindowGlass {
+            if material == .fullScreenUI {
+                Color.clear
+            } else {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(Color(hex: 0x17142E).opacity(0.74))
+            }
+        } else {
+            BehindWindowBlur(material: material, cornerRadius: cornerRadius)
+        }
+    }
+}
+
 /// Küçük renkli durum etiketi.
 struct StatusChip: View {
     var text: LocalizedStringResource

@@ -113,6 +113,18 @@ extension EnvironmentValues {
     }
 }
 
+private struct InWindowGlassKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// Tanıtım görüntüsü alınıyor: paneller pencere arkasını göstermez (bkz. `PanelBlur`).
+    var inWindowGlass: Bool {
+        get { self[InWindowGlassKey.self] }
+        set { self[InWindowGlassKey.self] = newValue }
+    }
+}
+
 /// Sistemdeki "Hareketi azalt" veya uygulamadaki "Animasyonları azalt" açıksa true.
 @propertyWrapper
 struct ReducedMotion: DynamicProperty {

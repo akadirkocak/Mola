@@ -229,7 +229,7 @@ struct GlassPanelBackground: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         ZStack {
-            BehindWindowBlur(material: .hudWindow, cornerRadius: cornerRadius)
+            PanelBlur(material: .hudWindow, cornerRadius: cornerRadius)
             shape.fill(.black.opacity(0.22))
             shape.fill(
                 LinearGradient(
@@ -262,7 +262,7 @@ struct OverlayBreakView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                BehindWindowBlur(material: .fullScreenUI)
+                PanelBlur(material: .fullScreenUI)
                 Color.black.opacity(0.42)
                 blobs(in: geo.size)
                 BreakCardView(session: session, metrics: .overlay)
@@ -339,6 +339,8 @@ struct BannerBreakView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(session.finished ? String(localized: "Molan bitti") : session.type.title)
                     .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(subtitle)
                     .font(.system(size: 12))
                     .opacity(0.8)
