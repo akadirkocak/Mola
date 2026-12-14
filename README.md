@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/akadirkocak/Mola/releases/latest"><b>Download the latest version</b></a>
+</p>
+
+<p align="center">
   <img src="docs/menu.png" width="250" alt="Menu bar panel">
   &nbsp;&nbsp;
   <img src="docs/popup.png" width="285" alt="Break popup">
@@ -43,9 +47,28 @@
 ## Requirements
 
 - macOS 26 or later
-- To build: Xcode (developed with Xcode 27.2) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+- Apple silicon or Intel Mac
 
-## Build and install
+## Install
+
+1. Download `Mola-1.0.dmg` from the [latest release](https://github.com/akadirkocak/Mola/releases/latest).
+2. Open the DMG and drag **Mola** onto **Applications**.
+3. Open Mola from Applications. macOS will block it the first time, because the app is not notarized by Apple.
+4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. This is needed only once.
+
+Mola then appears in the menu bar. To start it automatically, turn on **Launch at login** under Settings → System.
+
+## Privacy
+
+Mola does not connect to the internet and collects no data. Settings and statistics stay on your Mac. Idle detection only reads how long ago the mouse or keyboard was last used; it never sees what you type.
+
+## Uninstall
+
+Quit Mola, then delete it from Applications. Settings are stored under the identifier `app.mola.Mola`, statistics in `~/Library/Application Support/Mola`.
+
+## Build from source
+
+You need Xcode (developed with Xcode 27.2) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```sh
 Scripts/build.sh      # Debug build: build/Build/Products/Debug/Mola.app
@@ -54,12 +77,6 @@ Scripts/package.sh    # Universal DMG: build/dist/Mola-<version>.dmg
 ```
 
 The build number is the number of commits at build time.
-
-### Giving it to someone else
-
-Builds are signed locally and are not notarized by Apple. On another Mac the first launch is blocked; the recipient has to allow it once under **System Settings → Privacy & Security → Open Anyway**.
-
-## Development
 
 ```sh
 build/Build/Products/Debug/Mola.app/Contents/MacOS/Mola --selftest          # scheduler tests with a fake clock
@@ -77,6 +94,10 @@ Scripts/check_strings.py                                                    # fi
 | `Mola/Resources` | String Catalog (tr, de, en) and app icon |
 
 The screenshots on this page are rendered by `--snapshot`, so the glass blur behind the panels is not visible in them.
+
+## Terms
+
+Mola is free to download and use, and you may read the source and build it for yourself. Modified versions and redistribution are not allowed, and code contributions are not accepted at this time. See [LICENSE.md](LICENSE.md).
 
 ---
 
