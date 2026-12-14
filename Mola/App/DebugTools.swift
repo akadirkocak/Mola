@@ -10,6 +10,11 @@ enum DebugTools {
     /// true dönerse uygulama normal başlatılmaz.
     static func handleLaunchArguments() -> Bool {
         let args = CommandLine.arguments
+        if args.contains("--print-language") {
+            // Hangi dilin seçildiğini ölçmek için: Mola --print-language -AppleLanguages "(fr)"
+            print("diller=\(Bundle.main.preferredLocalizations) ayarlar=\(String(localized: "Ayarlar")) göz=\(Defaults.breakTypes()[0].title) seri=\(String(localized: "\(3) gün seri")) menü=\(TimeText.menuBar(1080))")
+            exit(0)
+        }
         if args.contains("--selftest") {
             exit(SelfTest.run() ? 0 : 1)
         }
@@ -413,12 +418,14 @@ enum SelfTest {
         german.breakTypes[1].title = "Hareket molası"
         german.exercises[0].text = "Schau auf einen Punkt, der mindestens 6 Meter entfernt ist."
         german.exercises[1].text = "Kendi yazdığım öneri"
+        german.exercises[2].text = "Close your eyes and let them rest."
         let fixed = Defaults.relocalized(german)
         let fresh = Defaults.settings()
         check(fixed.breakTypes[0].title == fresh.breakTypes[0].title, "Almanca varsayılan başlık şu anki dile döner")
         check(fixed.breakTypes[1].title == fresh.breakTypes[1].title, "Türkçe varsayılan başlık şu anki dile döner")
         check(fixed.exercises[0].text == fresh.exercises[0].text, "varsayılan öneri şu anki dile döner")
         check(fixed.exercises[1].text == "Kendi yazdığım öneri", "elle yazılan metin aynen kalır")
+        check(fixed.exercises[2].text == fresh.exercises[2].text, "İngilizce varsayılan öneri şu anki dile döner")
 
         print(failures == 0 ? "SONUÇ: \(checks) kontrolün hepsi geçti" : "SONUÇ: \(failures)/\(checks) kontrol HATALI")
         return failures == 0

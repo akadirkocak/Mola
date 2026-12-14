@@ -305,6 +305,8 @@ struct MenuBarView: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 12.5, weight: .medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(SoftButtonStyle(onDark: false, compact: true))

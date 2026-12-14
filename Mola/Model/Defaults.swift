@@ -73,7 +73,7 @@ nonisolated enum Defaults {
 
     // MARK: - Dil değişimi
 
-    static let languages = ["tr", "de"]
+    static let languages = ["tr", "de", "en"]
 
     private static func text(_ resource: LocalizedStringResource, language: String) -> String {
         var copy = resource

@@ -475,6 +475,7 @@ struct SystemSettingsPage: View {
                     Text("Sistem dili").tag(AppLanguage.system)
                     Text(verbatim: "Türkçe").tag(AppLanguage.turkish)
                     Text(verbatim: "Deutsch").tag(AppLanguage.german)
+                    Text(verbatim: "English").tag(AppLanguage.english)
                 } label: {
                     Text("Dil")
                     Text("Değişiklik Mola yeniden başlatılınca geçerli olur.")
@@ -502,7 +503,7 @@ struct SystemSettingsPage: View {
 
 /// Uygulamanın dili. "Sistem" dışındaki seçim yalnızca Mola'yı etkiler.
 enum AppLanguage: String {
-    case system, turkish, german
+    case system, turkish, german, english
 
     private static let key = "AppleLanguages"
 
@@ -512,6 +513,7 @@ enum AppLanguage: String {
         guard let first = (domain[key] as? [String])?.first else { return .system }
         if first.hasPrefix("tr") { return .turkish }
         if first.hasPrefix("de") { return .german }
+        if first.hasPrefix("en") { return .english }
         return .system
     }
 
@@ -520,6 +522,7 @@ enum AppLanguage: String {
         case .system: UserDefaults.standard.removeObject(forKey: Self.key)
         case .turkish: UserDefaults.standard.set(["tr"], forKey: Self.key)
         case .german: UserDefaults.standard.set(["de"], forKey: Self.key)
+        case .english: UserDefaults.standard.set(["en"], forKey: Self.key)
         }
     }
 }

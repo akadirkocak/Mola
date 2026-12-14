@@ -8,6 +8,18 @@
             "state": "translated",
             "value": "Bis %@ Uhr keine Erinnerungen."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminders until %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saatine kadar hatırlatma yok."
+          }
         }
       }
     },
@@ -17,6 +29,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · in %2$lld Sek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · in %2$lld sec"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld sn sonra"
           }
         }
       }
@@ -28,6 +52,18 @@
             "state": "translated",
             "value": "%lld Min."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk"
+          }
         }
       }
     },
@@ -37,6 +73,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld Min. %2$lld Sek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld min %2$lld sec"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk %lld sn"
           }
         }
       }
@@ -60,6 +108,18 @@
               }
             }
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-day streak"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün seri"
+          }
         }
       }
     },
@@ -69,6 +129,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld Sek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sec"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sn"
           }
         }
       }
@@ -80,6 +152,18 @@
             "state": "translated",
             "value": "1 Std."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 hour"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 saat"
+          }
         }
       }
     },
@@ -89,6 +173,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "10 Min."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 dk"
           }
         }
       }
@@ -100,6 +196,18 @@
             "state": "translated",
             "value": "Kürzere Lücken zählen nicht, damit die 20-Sekunden-Augenpause beim Lesen nicht ständig von vorn beginnt."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorter gaps don’t count, so the 20-second eye break doesn’t keep restarting while you read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 saniyelik göz molası, okurken sürekli sıfırlanmasın diye bu süreden kısa boşluklar sayılmaz."
+          }
         }
       }
     },
@@ -109,6 +217,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "20-20-20-Regel: Schau 20 Sekunden lang 6 Meter in die Ferne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20-20-20 rule: look 20 feet (6 m) away for 20 seconds."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20-20-20 kuralı: 20 saniye boyunca 6 metre uzağa bak."
           }
         }
       }
@@ -120,6 +240,18 @@
             "state": "translated",
             "value": "30 Min."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dk"
+          }
         }
       }
     },
@@ -129,6 +261,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "5 Min."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 dk"
           }
         }
       }
@@ -140,6 +284,18 @@
             "state": "translated",
             "value": "5 Min. später"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooze 5 min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 dk ertele"
+          }
         }
       }
     },
@@ -149,6 +305,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ohne Namen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız"
           }
         }
       }
@@ -160,6 +328,18 @@
             "state": "translated",
             "value": "Gemacht"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan"
+          }
         }
       }
     },
@@ -169,6 +349,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Animationen reduzieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduce animations"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animasyonları azalt"
           }
         }
       }
@@ -180,6 +372,18 @@
             "state": "translated",
             "value": "Überspringen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atla"
+          }
         }
       }
     },
@@ -189,6 +393,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übersprungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlanan"
           }
         }
       }
@@ -200,6 +416,18 @@
             "state": "translated",
             "value": "Kreise die Fußgelenke in beide Richtungen."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Circle your ankles in both directions."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayak bileklerini iki yöne çevir."
+          }
         }
       }
     },
@@ -209,6 +437,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Einstellungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
         }
       }
@@ -220,6 +460,18 @@
             "state": "translated",
             "value": "Aktiviere in den Einstellungen mindestens eine Pausenart."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on at least one break type in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlardan en az bir mola türünü aç."
+          }
         }
       }
     },
@@ -229,6 +481,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Steh auf und geh ein paar Minuten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand up and walk for a few minutes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayağa kalk ve birkaç dakika yürü."
           }
         }
       }
@@ -240,6 +504,18 @@
             "state": "translated",
             "value": "Steh auf, geh ein paar Schritte und dehne dich."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stand up, walk a little and stretch."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayağa kalk, biraz yürü ve esne."
+          }
         }
       }
     },
@@ -250,12 +526,36 @@
             "state": "translated",
             "value": "Aktiv"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
         }
       }
     },
     "Banner": {
       "localizations": {
         "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banner"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Banner"
@@ -270,6 +570,18 @@
             "state": "translated",
             "value": "Start"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
         }
       }
     },
@@ -279,6 +591,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
           }
         }
       }
@@ -290,6 +614,18 @@
             "state": "translated",
             "value": "Hinweis"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim"
+          }
         }
       }
     },
@@ -299,6 +635,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Art des Hinweises"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification style"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim türü"
           }
         }
       }
@@ -310,6 +658,18 @@
             "state": "translated",
             "value": "Trink ein Glas Wasser."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink a glass of water."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bardak su iç."
+          }
         }
       }
     },
@@ -319,6 +679,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitir"
           }
         }
       }
@@ -330,6 +702,18 @@
             "state": "translated",
             "value": "Ende"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş"
+          }
         }
       }
     },
@@ -339,6 +723,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inaktivität"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boşta kalma"
           }
         }
       }
@@ -350,6 +746,18 @@
             "state": "translated",
             "value": "Inaktivität als Pause zählen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count idle time as a break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boşta kalmayı mola say"
+          }
         }
       }
     },
@@ -359,6 +767,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "In dieser Gruppe gibt es keine Übungen. In der Pause erscheint nur die Nachricht der Pause."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This group has no exercises. The break screen shows only the break’s message."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu grupta öneri yok. Mola ekranında yalnızca molanın mesajı görünür."
           }
         }
       }
@@ -370,6 +790,18 @@
             "state": "translated",
             "value": "Das lässt sich nicht rückgängig machen."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can’t be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem geri alınamaz."
+          }
         }
       }
     },
@@ -379,6 +811,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diese Pausenart löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this break type?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu mola türü silinsin mi?"
           }
         }
       }
@@ -390,6 +834,18 @@
             "state": "translated",
             "value": "Diese Pause jetzt starten"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start this break now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu molayı şimdi başlat"
+          }
         }
       }
     },
@@ -399,6 +855,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diese Übung löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this exercise?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu öneri silinsin mi?"
           }
         }
       }
@@ -410,6 +878,18 @@
             "state": "translated",
             "value": "Heute"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
         }
       }
     },
@@ -419,6 +899,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heute, die letzten 7 Tage und deine Serie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today, the last 7 days and your streak."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün, son 7 gün ve serin."
           }
         }
       }
@@ -430,6 +922,18 @@
             "state": "translated",
             "value": "Die gesamte Statistik löschen?"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all statistics?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün istatistikler silinsin mi?"
+          }
         }
       }
     },
@@ -439,6 +943,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle Übungen auf Standard zurücksetzen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all exercises to the defaults?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün öneriler varsayılana dönsün mü?"
           }
         }
       }
@@ -450,6 +966,18 @@
             "state": "translated",
             "value": "Testen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dene"
+          }
         }
       }
     },
@@ -459,6 +987,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atme tief ein und langsam aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a deep breath and let it out slowly."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derin bir nefes al, yavaşça ver."
           }
         }
       }
@@ -470,6 +1010,18 @@
             "state": "translated",
             "value": "Fortsetzen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam et"
+          }
         }
       }
     },
@@ -479,6 +1031,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Änderung gilt nach einem Neustart von Mola."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The change takes effect after Mola restarts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik Mola yeniden başlatılınca geçerli olur."
           }
         }
       }
@@ -490,6 +1054,18 @@
             "state": "translated",
             "value": "Sprache"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
         }
       }
     },
@@ -499,6 +1075,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Symbol im Dock anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show icon in the Dock"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dock ikonunu göster"
           }
         }
       }
@@ -510,6 +1098,18 @@
             "state": "translated",
             "value": "Erinnerungen aussetzen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklat"
+          }
         }
       }
     },
@@ -519,6 +1119,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ausgesetzt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
           }
         }
       }
@@ -530,6 +1142,18 @@
             "state": "translated",
             "value": "Übungsgruppe"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise group"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersiz grubu"
+          }
         }
       }
     },
@@ -539,6 +1163,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersizler"
           }
         }
       }
@@ -550,6 +1186,18 @@
             "state": "translated",
             "value": "Bildschirmsperre und Ruhezustand"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen lock and sleep"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran kilidi ve uyku"
+          }
         }
       }
     },
@@ -559,6 +1207,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bei gesperrtem Bildschirm oder im Ruhezustand stehen die Zähler still. Warst du mindestens so lange weg, wie eine Pause dauert, beginnt der Zähler dieser Pause danach von vorn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timers stop while the screen is locked or the Mac is asleep. If you were away at least as long as a break lasts, that break’s timer starts over afterwards."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran kilitlenince veya Mac uyuyunca sayaçlar durur. Dönüşte, uzakta geçen süre bir molanın süresini karşılıyorsa o molanın sayacı sıfırdan başlar."
           }
         }
       }
@@ -570,6 +1230,18 @@
             "state": "translated",
             "value": "Schau auf einen Punkt, der mindestens 6 Meter entfernt ist."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at something at least 20 feet (6 m) away."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En az 6 metre uzaktaki bir noktaya bak."
+          }
         }
       }
     },
@@ -579,6 +1251,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mindestdauer der Inaktivität"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum idle time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En az boşta kalma süresi"
           }
         }
       }
@@ -590,6 +1274,18 @@
             "state": "translated",
             "value": "Später"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooze"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertele"
+          }
         }
       }
     },
@@ -599,6 +1295,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verschoben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snoozed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ertelenen"
           }
         }
       }
@@ -610,6 +1318,18 @@
             "state": "translated",
             "value": "Werden Maus und Tastatur lange genug nicht benutzt, beginnt der Zähler dieser Pause von vorn."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the mouse and keyboard aren’t used for long enough, that break’s timer starts over."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fare ve klavye yeterince uzun süre kullanılmazsa o molanın sayacı sıfırlanır."
+          }
         }
       }
     },
@@ -619,6 +1339,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allgemein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genel"
           }
         }
       }
@@ -630,6 +1362,18 @@
             "state": "translated",
             "value": "Anmeldeobjekte öffnen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Login Items"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş Öğeleri'ni aç"
+          }
         }
       }
     },
@@ -639,6 +1383,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bei der Anmeldung automatisch starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch at login"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Girişte otomatik başlat"
           }
         }
       }
@@ -650,6 +1406,18 @@
             "state": "translated",
             "value": "Gruppe"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup"
+          }
         }
       }
     },
@@ -659,6 +1427,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Darstellung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
           }
         }
       }
@@ -670,6 +1450,18 @@
             "state": "translated",
             "value": "Augen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eyes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göz"
+          }
         }
       }
     },
@@ -679,6 +1471,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Augenpause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eye break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göz molası"
           }
         }
       }
@@ -690,6 +1494,18 @@
             "state": "translated",
             "value": "Schließ die Augen und entspanne sie."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close your eyes and let them rest."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlerini kapat ve dinlendir."
+          }
         }
       }
     },
@@ -699,6 +1515,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bewege die Augen langsam nach oben, unten, rechts und links."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slowly move your eyes up, down, right and left."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gözlerini yavaşça yukarı, aşağı, sağa ve sola hareket ettir."
           }
         }
       }
@@ -710,6 +1538,18 @@
             "state": "translated",
             "value": "Rose"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gül"
+          }
         }
       }
     },
@@ -719,6 +1559,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün"
           }
         }
       }
@@ -730,6 +1582,18 @@
             "state": "translated",
             "value": "Sonnenuntergang"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün batımı"
+          }
         }
       }
     },
@@ -739,6 +1603,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tage in Folge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day streak"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün seri"
           }
         }
       }
@@ -750,6 +1626,18 @@
             "state": "translated",
             "value": "Tage"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günler"
+          }
         }
       }
     },
@@ -759,6 +1647,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über Mola"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
           }
         }
       }
@@ -770,6 +1670,18 @@
             "state": "translated",
             "value": "Bewegung"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket"
+          }
         }
       }
     },
@@ -779,6 +1691,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bewegungspause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movement break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket molası"
           }
         }
       }
@@ -790,6 +1714,18 @@
             "state": "translated",
             "value": "Keine Erinnerungen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma yok"
+          }
         }
       }
     },
@@ -799,6 +1735,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erinnerungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar"
           }
         }
       }
@@ -810,6 +1758,18 @@
             "state": "translated",
             "value": "Erinnerungen kommen nur in diesen Zeiten."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders only come during these hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar yalnızca bu saatlerde gelir."
+          }
         }
       }
     },
@@ -819,6 +1779,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch keine Daten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kayıt yok"
           }
         }
       }
@@ -830,6 +1802,18 @@
             "state": "translated",
             "value": "Restzeit in der Menüleiste anzeigen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show remaining time in the menu bar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan süreyi menü çubuğunda göster"
+          }
         }
       }
     },
@@ -839,6 +1823,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
           }
         }
       }
@@ -850,6 +1846,18 @@
             "state": "translated",
             "value": "Ist das aus, kommen Erinnerungen an jedem Tag zu jeder Uhrzeit."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When this is off, reminders come every day at any time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalıyken hatırlatmalar her gün, her saatte gelir."
+          }
         }
       }
     },
@@ -859,6 +1867,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -870,6 +1890,18 @@
             "state": "translated",
             "value": "Bernstein"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amber"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kehribar"
+          }
         }
       }
     },
@@ -879,6 +1911,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eigene und geänderte Übungen werden gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises you added or changed will be deleted."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi eklediğin ve değiştirdiğin öneriler silinir."
           }
         }
       }
@@ -890,6 +1934,18 @@
             "state": "translated",
             "value": "Mola startet von selbst, wenn du dich am Mac anmeldest."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola starts by itself when you log in to your Mac."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'te oturum açınca Mola kendiliğinden çalışır."
+          }
         }
       }
     },
@@ -899,6 +1955,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Violett"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menekşe"
           }
         }
       }
@@ -910,6 +1978,18 @@
             "state": "translated",
             "value": "Menüleiste"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu bar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu"
+          }
         }
       }
     },
@@ -919,6 +1999,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menüleiste, Vorwarnung und Darstellung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu bar, warnings and appearance."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menü çubuğu, uyarılar ve görünüm."
           }
         }
       }
@@ -930,6 +2022,18 @@
             "state": "translated",
             "value": "Nachricht"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj"
+          }
         }
       }
     },
@@ -939,6 +2043,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola"
           }
         }
       }
@@ -950,6 +2066,18 @@
             "state": "translated",
             "value": "Mola – Einstellungen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola Settings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola Ayarları"
+          }
         }
       }
     },
@@ -959,6 +2087,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ton beim Beginn der Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play a sound when the break starts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola başlarken ses çal"
           }
         }
       }
@@ -970,6 +2110,18 @@
             "state": "translated",
             "value": "Am Ende der Pause"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the break ends"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola bitince"
+          }
         }
       }
     },
@@ -979,6 +2131,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übungen, die in der Pause angezeigt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions shown on the break screen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola ekranında gösterilen öneriler."
           }
         }
       }
@@ -990,6 +2154,18 @@
             "state": "translated",
             "value": "In jeder Pause wird eine andere Übung aus dieser Liste gezeigt. Ausgeschaltete erscheinen nicht."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each break shows a different exercise from this list. Ones that are off aren’t shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola ekranında her seferinde bu listeden farklı bir öneri gösterilir. Kapalı olanlar gösterilmez."
+          }
         }
       }
     },
@@ -999,6 +2175,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Übungen in der Pause kommen aus dieser Gruppe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises on the break screen come from this group."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola ekranındaki öneriler bu gruptan seçilir."
           }
         }
       }
@@ -1010,6 +2198,18 @@
             "state": "translated",
             "value": "So lang wie die Pause"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as the break length"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola süresi kadar"
+          }
         }
       }
     },
@@ -1019,6 +2219,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Während der Pause sind Überspringen, Später und Beenden gesperrt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip, Snooze and Done are unavailable during the break."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola süresince Atla, Ertele ve Bitir kapalıdır."
           }
         }
       }
@@ -1030,6 +2242,18 @@
             "state": "translated",
             "value": "Pause läuft"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On a break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola sürüyor"
+          }
         }
       }
     },
@@ -1039,6 +2263,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausenarten: Abstand, Dauer, Hinweis und Ton."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break types: interval, length, notification and sound."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola türleri: sıklık, süre, bildirim ve ses."
           }
         }
       }
@@ -1050,6 +2286,18 @@
             "state": "translated",
             "value": "Pausenart hinzufügen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add break type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola türü ekle"
+          }
         }
       }
     },
@@ -1059,6 +2307,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Pausenart aktiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No break type on"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola türü kapalı"
           }
         }
       }
@@ -1070,6 +2330,18 @@
             "state": "translated",
             "value": "Keine Pausenart"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No break types"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola türü yok"
+          }
         }
       }
     },
@@ -1079,6 +2351,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausenart löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete break type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola türünü sil"
           }
         }
       }
@@ -1090,6 +2374,18 @@
             "state": "translated",
             "value": "Gleich ist Pause"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break coming up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola yaklaşıyor"
+          }
         }
       }
     },
@@ -1099,6 +2395,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mola beenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit Mola"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola'dan çık"
           }
         }
       }
@@ -1110,6 +2418,18 @@
             "state": "translated",
             "value": "Vor der Pause warnen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warn before a break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moladan önce uyar"
+          }
         }
       }
     },
@@ -1119,6 +2439,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breaks"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molalar"
           }
         }
       }
@@ -1130,6 +2462,18 @@
             "state": "translated",
             "value": "Pause vorbei"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break over"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molan bitti"
+          }
         }
       }
     },
@@ -1139,6 +2483,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minze"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mint"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nane"
           }
         }
       }
@@ -1150,6 +2506,18 @@
             "state": "translated",
             "value": "Ozean"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocean"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okyanus"
+          }
         }
       }
     },
@@ -1159,6 +2527,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dehne Schultern und Nacken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretch your shoulders and neck."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omuzlarını ve boynunu esnet."
           }
         }
       }
@@ -1170,6 +2550,18 @@
             "state": "translated",
             "value": "Automatischer Start und Erkennung von Inaktivität."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch at login and idle detection."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik başlatma ve boşta kalma algılama."
+          }
         }
       }
     },
@@ -1180,12 +2572,36 @@
             "state": "translated",
             "value": "Stell dich 15-mal auf die Zehenspitzen (Waden)."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rise onto your toes 15 times (calves)."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parmak ucunda 15 kez yüksel (baldır)."
+          }
         }
       }
     },
     "Popup": {
       "localizations": {
         "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popup"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popup"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Popup"
@@ -1200,6 +2616,18 @@
             "state": "translated",
             "value": "Auf Mo–Fr 08:00–18:00 setzen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set to Mon–Fri 08:00–18:00"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pzt–Cum 08:00–18:00 yap"
+          }
         }
       }
     },
@@ -1209,6 +2637,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Farbe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renk teması"
           }
         }
       }
@@ -1220,6 +2660,18 @@
             "state": "translated",
             "value": "Serie: aufeinanderfolgende Tage mit mindestens einer gemachten Pause. Übersprungene und verschobene Pausen unterbrechen die Serie nicht."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak: consecutive days with at least one break taken. Skipped and snoozed breaks don’t break the streak."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seri: en az bir mola alınan ardışık günler. Atlanan ve ertelenen molalar seriyi bozmaz."
+          }
         }
       }
     },
@@ -1229,6 +2681,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ton"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
           }
         }
       }
@@ -1240,6 +2704,18 @@
             "state": "translated",
             "value": "Ton abspielen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play a sound"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses çal"
+          }
         }
       }
     },
@@ -1249,6 +2725,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ton anhören"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview sound"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi dinle"
           }
         }
       }
@@ -1260,6 +2748,18 @@
             "state": "translated",
             "value": "Löschen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
         }
       }
     },
@@ -1269,6 +2769,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine gelöschte Pausenart lässt sich nicht wiederherstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A deleted break type can’t be restored."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silinen mola türü geri getirilemez."
           }
         }
       }
@@ -1280,6 +2792,18 @@
             "state": "translated",
             "value": "System"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
         }
       }
     },
@@ -1289,6 +2813,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wartet auf Bestätigung in den Systemeinstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval in System Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları'nda onay bekliyor."
           }
         }
       }
@@ -1300,6 +2836,18 @@
             "state": "translated",
             "value": "Systemsprache"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem dili"
+          }
         }
       }
     },
@@ -1309,6 +2857,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ist in den Systemeinstellungen „Bewegung reduzieren“ aktiv, werden Animationen ebenfalls reduziert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animations are also reduced when “Reduce motion” is on in System Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistemdeki “Hareketi azalt” ayarı açıksa animasyonlar ayrıca azaltılır."
           }
         }
       }
@@ -1320,6 +2880,18 @@
             "state": "translated",
             "value": "Letzte 7 Tage"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 gün"
+          }
         }
       }
     },
@@ -1329,6 +2901,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Strenger Modus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict mode"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict mode"
           }
         }
       }
@@ -1340,6 +2924,18 @@
             "state": "translated",
             "value": "Strenger Modus: Diese Pause lässt sich nicht überspringen."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict mode is on: this break can’t be skipped."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strict mode açık: bu mola atlanamaz."
+          }
         }
       }
     },
@@ -1349,6 +2945,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dauer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre"
           }
         }
       }
@@ -1360,6 +2968,18 @@
             "state": "translated",
             "value": "Version"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
         }
       }
     },
@@ -1369,6 +2989,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zurücksetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırla"
           }
         }
       }
@@ -1380,6 +3012,18 @@
             "state": "translated",
             "value": "Abstand"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interval"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıklık"
+          }
         }
       }
     },
@@ -1389,6 +3033,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nächste Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki mola"
           }
         }
       }
@@ -1400,6 +3056,18 @@
             "state": "translated",
             "value": "Dehne den Rücken: Streck die Arme nach oben."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretch your back: reach your arms up."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırtını esnet: kollarını yukarı uzat."
+          }
         }
       }
     },
@@ -1409,6 +3077,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vollbild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full screen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam ekran"
           }
         }
       }
@@ -1420,6 +3100,18 @@
             "state": "translated",
             "value": "Art"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
         }
       }
     },
@@ -1429,6 +3121,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorwarnzeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı süresi"
           }
         }
       }
@@ -1440,6 +3144,18 @@
             "state": "translated",
             "value": "Standardübungen wiederherstellen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore default exercises"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan önerilere dön"
+          }
         }
       }
     },
@@ -1449,6 +3165,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zurücksetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılana dön"
           }
         }
       }
@@ -1460,6 +3188,18 @@
             "state": "translated",
             "value": "Abbrechen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -1469,6 +3209,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nur in der Arbeitszeit erinnern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind only during working hours"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca çalışma saatlerinde hatırlat"
           }
         }
       }
@@ -1480,6 +3232,18 @@
             "state": "translated",
             "value": "Bis morgen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until tomorrow"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarına kadar"
+          }
         }
       }
     },
@@ -1489,6 +3253,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bis morgen keine Erinnerungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminders until tomorrow."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarına kadar hatırlatma yok."
           }
         }
       }
@@ -1500,6 +3276,18 @@
             "state": "translated",
             "value": "Blinzle 10-mal langsam."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blink slowly 10 times."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaşça 10 kez göz kırp."
+          }
         }
       }
     },
@@ -1509,6 +3297,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neue Pause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New break"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni mola"
           }
         }
       }
@@ -1520,6 +3320,18 @@
             "state": "translated",
             "value": "Neue Übung"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni öneri"
+          }
         }
       }
     },
@@ -1529,6 +3341,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamanlama"
           }
         }
       }
@@ -1540,6 +3364,18 @@
             "state": "translated",
             "value": "Minuten"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dakikada bir"
+          }
         }
       }
     },
@@ -1549,6 +3385,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Min."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dk"
           }
         }
       }
@@ -1560,6 +3408,18 @@
             "state": "translated",
             "value": "übrig"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kaldı"
+          }
         }
       }
     },
@@ -1569,6 +3429,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sek."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sec"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sn"
           }
         }
       }
@@ -1580,6 +3452,18 @@
             "state": "translated",
             "value": "Arbeitszeiten"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working Hours"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma Saatleri"
+          }
         }
       }
     },
@@ -1589,6 +3473,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Außerhalb der Arbeitszeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside working hours"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma saati dışı"
           }
         }
       }
@@ -1600,6 +3496,18 @@
             "state": "translated",
             "value": "In der Arbeitszeit geht es automatisch weiter."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumes automatically during working hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma saatlerinde otomatik devam eder."
+          }
         }
       }
     },
@@ -1609,6 +3517,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor"
           }
         }
       }
@@ -1620,6 +3540,18 @@
             "state": "translated",
             "value": "Beenden"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış"
+          }
         }
       }
     },
@@ -1629,6 +3561,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneri"
           }
         }
       }
@@ -1640,6 +3584,18 @@
             "state": "translated",
             "value": "Übung hinzufügen"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneri ekle"
+          }
         }
       }
     },
@@ -1649,6 +3605,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Übung löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öneriyi sil"
           }
         }
       }
@@ -1660,6 +3628,18 @@
             "state": "translated",
             "value": "Vorschau"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme"
+          }
         }
       }
     },
@@ -1669,6 +3649,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Symbol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkon"
           }
         }
       }
@@ -1680,6 +3672,18 @@
             "state": "translated",
             "value": "Symbol ändern"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change icon"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkonu değiştir"
+          }
         }
       }
     },
@@ -1689,6 +3693,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nach deiner ersten Pause erscheint hier das Diagramm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The chart appears here after your first break."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk molandan sonra grafik burada görünür."
           }
         }
       }
@@ -1700,6 +3716,18 @@
             "state": "translated",
             "value": "Statistik"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistik"
+          }
         }
       }
     },
@@ -1709,6 +3737,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Statistik zurücksetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset statistics"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistikleri sıfırla"
           }
         }
       }
@@ -1720,6 +3760,18 @@
             "state": "translated",
             "value": "Weiter geht’s, wo du aufgehört hast."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to it, right where you left off."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İyi çalışmalar, kaldığın yerden devam."
+          }
         }
       }
     },
@@ -1729,6 +3781,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jetzt Pause machen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take a break now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi mola ver"
           }
         }
       }
@@ -1740,6 +3804,18 @@
             "state": "translated",
             "value": "Jetzt neu starten"
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi yeniden başlat"
+          }
         }
       }
     },
@@ -1749,6 +3825,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gerade"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an"
           }
         }
       }
@@ -1760,6 +3848,18 @@
             "state": "translated",
             "value": "Jetzt: immer aktiv."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right now: always on."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an: her zaman açık."
+          }
         }
       }
     },
@@ -1770,6 +3870,18 @@
             "state": "translated",
             "value": "Jetzt: außerhalb der Arbeitszeit."
           }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right now: outside working hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an: çalışma saati dışında."
+          }
         }
       }
     },
@@ -1779,6 +3891,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jetzt: in der Arbeitszeit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right now: within working hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an: çalışma saati içinde."
           }
         }
       }

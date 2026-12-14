@@ -32,7 +32,9 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.healthcare-fitness
-        CFBundleLocalizations: [tr, de]
+        CFBundleLocalizations: [tr, de, en]
+        # Desteklenmeyen bir sistem dilinde İngilizce açılır (kaynak dil Türkçe kalır).
+        CFBundleDevelopmentRegion: en
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.mola.Mola

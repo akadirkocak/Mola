@@ -12,11 +12,15 @@ for path in glob.glob(os.path.join(root, "build/**/*.stringsdata"), recursive=Tr
         code.update(item["key"] for item in items)
 code.discard("")
 
-missing = sorted(k for k in code if "de" not in catalog.get(k, {}).get("localizations", {}))
+LANGUAGES = {"de": "Almanca", "en": "İngilizce"}
+missing = sorted(
+    (k, name) for k in code for lang, name in LANGUAGES.items()
+    if lang not in catalog.get(k, {}).get("localizations", {})
+)
 unused = sorted(k for k in catalog if k not in code)
 print(f"Kodda {len(code)} metin, katalogda {len(catalog)}.")
-for k in missing:
-    print("  Almanca çevirisi yok:", repr(k))
+for k, name in missing:
+    print(f"  {name} çevirisi yok:", repr(k))
 for k in unused:
     print("  Kodda artık yok:", repr(k))
 sys.exit(1 if missing else 0)

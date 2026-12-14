@@ -232,7 +232,7 @@ struct SoftButtonStyle: ButtonStyle {
         configuration.label
             .font(.system(size: small ? 11.5 : (compact ? 12.5 : 14.5), weight: .semibold))
             .foregroundStyle(filled || onDark ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-            .padding(.horizontal, circular ? (compact ? 8 : 11) : (small ? 9 : (compact ? 12 : 16)))
+            .padding(.horizontal, circular ? (compact ? 8 : 11) : (small ? 9 : (compact ? 10 : 16)))
             .padding(.vertical, small ? 4 : (compact ? (circular ? 8 : 6) : 10))
             .background {
                 if let colors {
