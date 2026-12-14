@@ -5,6 +5,7 @@ import SwiftUI
 /// Yalnızca Debug derlemesinde: komut satırından kendi kendini test ve görünüm dökümü.
 ///   Mola --selftest            zamanlayıcı mantığını sahte saatle sınar
 ///   Mola --snapshot <klasör>   görünümleri PNG olarak yazar
+///   Mola --sandbox --do …      gerçek pencerelerle test (bkz. runScriptIfRequested)
 enum DebugTools {
     /// true dönerse uygulama normal başlatılmaz.
     static func handleLaunchArguments() -> Bool {
@@ -19,37 +20,146 @@ enum DebugTools {
         return false
     }
 
-    /// `--demo banner|popup|overlay [saniye]`: uygulama açılınca o türde kısa bir önizleme molası gösterir.
-    static func runDemoIfRequested() {
+    /// Test sürücüsü. Her `--do <saniye>:<eylem>[:<değer>…]` o saniyede bir eylem yapar:
+    ///   demo:<banner|popup|overlay>:<süre>   önizleme molası
+    ///   real:<banner|popup|overlay>:<süre>   gerçek (istatistiğe yazan) mola; yalnız --sandbox ile
+    ///   menu                                  menü çubuğu penceresini aç/kapat
+    ///   settings:<sayfa>                      ayarlar penceresini o sayfada aç
+    ///   click:<x>:<y>                         en üstteki pencerede (0–1, sol üstten) tıkla
+    ///   strict:<0|1>, stuck, quit
+    /// `--fast`: göz molası 1 dk / 6 sn, uyarı 10 sn, hareket molası kapalı (yalnız --sandbox ile).
+    /// Durum saniyede bir standart çıktıya yazılır.
+    static func runScriptIfRequested() {
         let args = CommandLine.arguments
-        guard let index = args.firstIndex(of: "--demo"), args.count > index + 1,
-              let style = NotificationStyle(rawValue: args[index + 1]) else { return }
-        let seconds = args.count > index + 2 ? Int(args[index + 2]) ?? 5 : 5
         let app = AppState.shared
-        guard var type = app.settings.value.breakTypes.first(where: { $0.category == (style == .overlay ? .movement : .eyes) })
-            ?? app.settings.value.breakTypes.first else { return }
-        type.style = style
-        type.durationSeconds = seconds
-        type.soundEnabled = false
-        // Açılıştan 3 sn sonra başlar; böylece açılışın kendi odak etkisi ölçüme karışmaz.
-        let demoType = type
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            app.scheduler.preview(demoType)
-            if args.contains("--stuck") { app.debugStopTimer() }
-        }
+        let sandbox = args.contains("--sandbox")
 
-        // Durumu saniyede bir yazar (ölçüm için).
+        if sandbox, args.contains("--fast") {
+            app.settings.value.breakTypes[0].intervalMinutes = 1
+            app.settings.value.breakTypes[0].durationSeconds = 6
+            app.settings.value.breakTypes[0].soundEnabled = false
+            app.settings.value.breakTypes[1].isEnabled = false
+            app.settings.value.preWarningSeconds = 10
+            app.settings.value.endSoundEnabled = false
+        }
+        if sandbox, args.contains("--sample-stats") { Snapshot.fillSampleStats(app.stats) }
+
+        var actions: [(time: Int, parts: [String])] = []
+        for (index, arg) in args.enumerated() where arg == "--do" && args.count > index + 1 {
+            let parts = args[index + 1].split(separator: ":").map(String.init)
+            if let time = parts.first.flatMap(Int.init) { actions.append((time, Array(parts.dropFirst()))) }
+        }
+        guard !actions.isEmpty || args.contains("--log") else { return }
+
         var second = 0
         let timer = Timer(timeInterval: 1, repeats: true) { _ in
             MainActor.assumeIsolated {
                 second += 1
-                let session = app.scheduler.session
-                let windows = NSApp.windows.filter(\.isVisible).map { "\($0.className) level=\($0.level.rawValue) alpha=\(String(format: "%.2f", $0.alphaValue)) key=\($0.isKeyWindow) \(Int($0.frame.width))x\(Int($0.frame.height))" }
-                print("t=\(second) durum=\(app.scheduler.status) kalan=\(session.map { String(format: "%.1f", $0.remaining) } ?? "-") bitti=\(session?.finished ?? false) aktif=\(NSApp.isActive) öndeki=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?") pencereler=\(windows)")
+                for action in actions where action.time == second { perform(action.parts, sandbox: sandbox) }
+                let scheduler = app.scheduler
+                let session = scheduler.session
+                let windows = NSApp.windows.filter { $0.isVisible && !$0.className.contains("StatusBar") }.map {
+                    "\($0.className) L\($0.level.rawValue) a\(String(format: "%.1f", $0.alphaValue)) key=\($0.isKeyWindow) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))"
+                }
+                let today = app.stats.today
+                print("t=\(second) durum=\(scheduler.status) uyarı=\(scheduler.preWarning.map { "\($0.secondsLeft)" } ?? "-") kalan=\(session.map { String(format: "%.0f", $0.remaining) } ?? "-") bitti=\(session?.finished ?? false) sayaç=\(scheduler.nextBreak.map { Int(scheduler.remaining($0)) } ?? -1) ist=\(today.taken)/\(today.skipped)/\(today.snoozed) aktif=\(NSApp.isActive) öndeki=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?") pencere=\(windows)")
                 fflush(stdout)
             }
         }
         RunLoop.main.add(timer, forMode: .common)
+    }
+
+    private static var testWindows: [NSWindow] = []
+
+    private static func perform(_ parts: [String], sandbox: Bool) {
+        let app = AppState.shared
+        guard let name = parts.first else { return }
+        switch name {
+        case "demo", "real":
+            guard parts.count > 1, let style = NotificationStyle(rawValue: parts[1]) else { return }
+            let types = app.settings.value.breakTypes
+            guard var type = types.first(where: { $0.category == (style == .overlay ? .movement : .eyes) }) ?? types.first else { return }
+            type.style = style
+            type.durationSeconds = parts.count > 2 ? Int(parts[2]) ?? 5 : 5
+            type.soundEnabled = false
+            if name == "real", sandbox {
+                if let index = types.firstIndex(where: { $0.id == type.id }) { app.settings.value.breakTypes[index] = type }
+                app.scheduler.startNow(type)
+            } else {
+                app.scheduler.preview(type)
+            }
+        case "menu":
+            for window in NSApp.windows where window.className.contains("StatusBar") {
+                if let button = findButton(in: window.contentView) {
+                    // (Fare olayı göndermek butonun izleme döngüsünde takılıyor; performClick kullanılır.)
+                    NSApp.activate()
+                    button.performClick(nil)
+                    print("  menu: \(button.className) tıklandı, eylem=\(String(describing: button.action))")
+                    return
+                }
+            }
+            print("  menu: durum çubuğu butonu bulunamadı")
+        case "menuwindow":
+            // MenuBarExtra penceresi koddan açılamıyor; aynı görünüm test penceresinde gösterilir.
+            let hosting = NSHostingView(rootView: AppRoot { MenuBarView() })
+            let size = hosting.fittingSize
+            let panel = NSPanel(
+                contentRect: NSRect(origin: .zero, size: size),
+                styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false
+            )
+            let effect = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
+            effect.material = .popover
+            effect.blendingMode = .behindWindow
+            effect.state = .active
+            hosting.frame = effect.bounds
+            effect.addSubview(hosting)
+            panel.contentView = effect
+            panel.isOpaque = false
+            panel.backgroundColor = .clear
+            panel.level = .floating
+            panel.isReleasedWhenClosed = false
+            if let frame = NSScreen.main?.visibleFrame {
+                panel.setFrameOrigin(NSPoint(x: frame.maxX - size.width - 20, y: frame.maxY - size.height - 10))
+            }
+            panel.orderFrontRegardless()
+            testWindows.append(panel)
+        case "settings":
+            app.showSettings(parts.count > 1 ? SettingsPage(rawValue: parts[1]) : nil)
+        case "click":
+            guard parts.count > 2, let fx = Double(parts[1]), let fy = Double(parts[2]) else { return }
+            let candidates = NSApp.windows.filter { $0.isVisible && !$0.className.contains("StatusBar") }
+            guard let window = candidates.max(by: { $0.level.rawValue < $1.level.rawValue }) else {
+                print("  click: pencere yok")
+                return
+            }
+            let point = NSPoint(x: window.frame.width * fx, y: window.frame.height * (1 - fy))
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                if let event = NSEvent.mouseEvent(
+                    with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                    windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0
+                ) {
+                    window.sendEvent(event)
+                }
+            }
+            print("  click: \(window.className) içinde \(Int(point.x)),\(Int(point.y))")
+        case "strict":
+            app.settings.value.strictMode = parts.count > 1 && parts[1] == "1"
+        case "stuck":
+            app.debugStopTimer()
+        case "quit":
+            NSApp.terminate(nil)
+        default:
+            print("  bilinmeyen eylem: \(name)")
+        }
+    }
+
+    private static func findButton(in view: NSView?) -> NSButton? {
+        guard let view else { return nil }
+        if let button = view as? NSButton { return button }
+        for sub in view.subviews {
+            if let found = findButton(in: sub) { return found }
+        }
+        return nil
     }
 }
 
@@ -323,14 +433,7 @@ enum Snapshot {
         let app = AppState.shared
         let scheduler = app.scheduler
 
-        // Örnek istatistik: son 7 gün
-        let sample: [(Int, Int, Int)] = [(9, 2, 1), (12, 1, 2), (7, 3, 0), (0, 0, 0), (11, 0, 1), (14, 2, 2), (6, 1, 1)]
-        for (offset, counts) in sample.enumerated() {
-            let date = Calendar.current.date(byAdding: .day, value: -(6 - offset), to: Date())!
-            for _ in 0..<counts.0 { app.stats.record(.taken, at: date) }
-            for _ in 0..<counts.1 { app.stats.record(.skipped, at: date) }
-            for _ in 0..<counts.2 { app.stats.record(.snoozed, at: date) }
-        }
+        fillSampleStats(app.stats)
 
         // Göz molasına 25 sn kala: "Mola yaklaşıyor" uyarısı da etkin
         var now = Date()
@@ -349,7 +452,7 @@ enum Snapshot {
         }
 
         write(SettingsView(), size: CGSize(width: 900, height: 680), scheme: .dark, to: directory, name: "settings-window-dark")
-        write(PreWarningDemo().background(Color(hex: 0x1B1F3A)), size: CGSize(width: 420, height: 110), scheme: .dark, to: directory, name: "prewarning")
+        write(PreWarningDemo().background(Color(hex: 0x1B1F3A)), size: CGSize(width: 390, height: 100), scheme: .dark, to: directory, name: "prewarning")
 
         let types = app.settings.value.breakTypes
         let exercises = app.settings.value.exercises
@@ -357,19 +460,30 @@ enum Snapshot {
             let session = BreakSession(type: type, exercise: exercises.first { $0.category == type.category }, isPreview: false, strict: false)
             session.remaining = session.total * 0.62
             let backdrop = LinearGradient(colors: [Color(hex: 0x1B1F3A), Color(hex: 0x2A2440)], startPoint: .top, endPoint: .bottom)
-            write(PopupBreakView(session: session).background(backdrop), size: CGSize(width: 540, height: 720), scheme: .dark, to: directory, name: "popup-\(type.category.rawValue)")
-            write(BannerBreakView(session: session).background(backdrop), size: CGSize(width: 430, height: 170), scheme: .dark, to: directory, name: "banner-\(type.category.rawValue)")
+            write(PopupBreakView(session: session).background(backdrop), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-\(type.category.rawValue)")
+            write(BannerBreakView(session: session).background(backdrop), size: CGSize(width: 420, height: 150), scheme: .dark, to: directory, name: "banner-\(type.category.rawValue)")
             write(OverlayBreakView(session: session).background(backdrop), size: CGSize(width: 1440, height: 900), scheme: .dark, to: directory, name: "overlay-\(type.category.rawValue)")
         }
         if let type = types.first {
             let done = BreakSession(type: type, exercise: nil, isPreview: false, strict: false)
             done.remaining = 0
             done.finished = true
-            write(PopupBreakView(session: done).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 540, height: 720), scheme: .dark, to: directory, name: "popup-finished")
+            write(PopupBreakView(session: done).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-finished")
             let strict = BreakSession(type: type, exercise: exercises.first, isPreview: false, strict: true)
-            write(PopupBreakView(session: strict).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 540, height: 720), scheme: .dark, to: directory, name: "popup-strict")
+            write(PopupBreakView(session: strict).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-strict")
         }
         print("Dökümler: \(directory.path)")
+    }
+
+    /// Örnek istatistik: son 7 gün.
+    static func fillSampleStats(_ stats: StatsStore) {
+        let sample: [(Int, Int, Int)] = [(9, 2, 1), (12, 1, 2), (7, 3, 0), (0, 0, 0), (11, 0, 1), (14, 2, 2), (6, 1, 1)]
+        for (offset, counts) in sample.enumerated() {
+            let date = Calendar.current.date(byAdding: .day, value: -(6 - offset), to: Date())!
+            for _ in 0..<counts.0 { stats.record(.taken, at: date) }
+            for _ in 0..<counts.1 { stats.record(.skipped, at: date) }
+            for _ in 0..<counts.2 { stats.record(.snoozed, at: date) }
+        }
     }
 
     private static func write<V: View>(_ view: V, size: CGSize?, scheme: ColorScheme, to directory: URL, name: String) {

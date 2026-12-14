@@ -137,7 +137,8 @@ final class BreakPresenter: BreakPresenting {
     private var targetScreen: NSScreen? { NSScreen.main ?? NSScreen.screens.first }
 
     private func makePopup(_ session: BreakSession) -> NSWindow {
-        let size = NSSize(width: BreakCardView.popupWidth + 120, height: 720)
+        // Kartın çevresinde gölgeye yetecek kadar boş pay bırakılır.
+        let size = NSSize(width: BreakCardView.Metrics.popup.width + 80, height: 520)
         let panel = makePanel(size: size, level: .floating)
         host(PopupBreakView(session: session), in: panel)
         if let frame = targetScreen?.visibleFrame {
@@ -147,11 +148,11 @@ final class BreakPresenter: BreakPresenting {
     }
 
     private func makeBanner(_ session: BreakSession) -> NSWindow {
-        let size = NSSize(width: BannerBreakView.width + 40, height: 170)
+        let size = NSSize(width: BannerBreakView.width + 60, height: 160)
         let panel = makePanel(size: size, level: .statusBar)
         host(BannerBreakView(session: session), in: panel)
         if let frame = targetScreen?.visibleFrame {
-            panel.setFrameOrigin(NSPoint(x: frame.maxX - size.width, y: frame.maxY - size.height))
+            panel.setFrameOrigin(NSPoint(x: frame.maxX - size.width + 14, y: frame.maxY - size.height))
         }
         return panel
     }
@@ -167,7 +168,7 @@ final class BreakPresenter: BreakPresenting {
 
     func showPreWarning(_ warning: PreWarning) {
         guard warningPanel == nil else { return }   // içerik zamanlayıcıdan canlı güncellenir
-        let size = NSSize(width: PreWarningView.width + 40, height: 110)
+        let size = NSSize(width: PreWarningView.width + 60, height: 112)
         let panel = makePanel(size: size, level: .statusBar)
         host(PreWarningView(), in: panel)
         if let frame = targetScreen?.visibleFrame {

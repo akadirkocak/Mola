@@ -4,33 +4,57 @@ import SwiftUI
 
 /// Mola ekranının içeriği: başlık, geri sayım halkası, egzersiz önerisi ve butonlar.
 struct BreakCardView: View {
-    static let popupWidth: CGFloat = 420
+    /// Kartın ölçüleri. Popup küçük ve göze batmayan, tam ekran büyük.
+    struct Metrics {
+        var width: CGFloat
+        var padding: CGFloat
+        var spacing: CGFloat
+        var icon: CGFloat
+        var title: CGFloat
+        var ring: CGFloat
+        var ringLine: CGFloat
+        var time: CGFloat
+        var caption: CGFloat
+        var body: CGFloat
+        var bottomHeight: CGFloat
+        var compactButtons: Bool
+        /// Egzersiz önerisi varken mola mesajı da gösterilsin mi.
+        var showsMessageWithExercise: Bool
+
+        static let popup = Metrics(
+            width: 300, padding: 22, spacing: 14, icon: 38, title: 18, ring: 138, ringLine: 9,
+            time: 36, caption: 11.5, body: 13, bottomHeight: 132, compactButtons: true, showsMessageWithExercise: false
+        )
+        static let overlay = Metrics(
+            width: 560, padding: 44, spacing: 28, icon: 64, title: 30, ring: 300, ringLine: 18,
+            time: 76, caption: 17, body: 18, bottomHeight: 230, compactButtons: false, showsMessageWithExercise: true
+        )
+    }
 
     let session: BreakSession
-    var large = false
+    var metrics = Metrics.popup
 
     @Environment(AppState.self) private var app
     @ReducedMotion private var reducedMotion
 
     private var theme: ColorTheme { session.type.theme }
-    private var ringSize: CGFloat { large ? 300 : 220 }
 
     var body: some View {
-        VStack(spacing: large ? 28 : 20) {
+        VStack(spacing: metrics.spacing) {
             header
             ZStack {
                 if session.finished {
-                    CelebrationView(theme: theme, size: ringSize)
+                    CelebrationView(theme: theme, size: metrics.ring)
                         .transition(.scale(scale: 0.8).combined(with: .opacity))
                 } else {
                     ring.transition(.opacity)
                 }
             }
-            .frame(width: ringSize, height: ringSize)
+            .frame(width: metrics.ring, height: metrics.ring)
             .animation(reducedMotion ? nil : .spring(duration: 0.5), value: session.finished)
 
             // Kart, mola bitince boy değiştirmesin diye alt bölümün yüksekliği sabit.
-            VStack(spacing: large ? 22 : 16) {
+            VStack(spacing: metrics.compactButtons ? 10 : 22) {
                 if session.finished {
                     finishedText
                 } else {
@@ -38,22 +62,24 @@ struct BreakCardView: View {
                     controls
                 }
             }
-            .frame(height: large ? 230 : 200)
+            .frame(height: metrics.bottomHeight)
         }
-        .padding(large ? 44 : 30)
-        .frame(width: large ? 560 : Self.popupWidth)
+        .padding(metrics.padding)
+        .frame(width: metrics.width)
     }
 
     private var header: some View {
-        VStack(spacing: 10) {
-            GlossyIcon(symbol: session.type.symbol, theme: theme, size: large ? 64 : 52)
+        VStack(spacing: metrics.compactButtons ? 7 : 10) {
+            GlossyIcon(symbol: session.type.symbol, theme: theme, size: metrics.icon)
             Text(session.type.title)
-                .font(.system(size: large ? 30 : 24, weight: .bold, design: .rounded))
+                .font(.system(size: metrics.title, weight: .bold, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             if session.isPreview {
                 Text("Önizleme")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 3)
+                    .font(.system(size: metrics.compactButtons ? 10 : 12, weight: .semibold))
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 2)
                     .background(.white.opacity(0.18), in: Capsule())
             }
         }
@@ -61,15 +87,15 @@ struct BreakCardView: View {
     }
 
     private var ring: some View {
-        CountdownRing(progress: session.progress, theme: theme, lineWidth: large ? 18 : 14, breathing: true) {
-            VStack(spacing: 2) {
+        CountdownRing(progress: session.progress, theme: theme, lineWidth: metrics.ringLine, breathing: true) {
+            VStack(spacing: 1) {
                 Text(TimeText.clock(session.remaining))
-                    .font(.system(size: large ? 76 : 56, weight: .bold, design: .rounded))
+                    .font(.system(size: metrics.time, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText(countsDown: true))
                     .animation(reducedMotion ? nil : .snappy, value: Int(session.remaining.rounded(.up)))
                 Text("kaldı")
-                    .font(.system(size: large ? 17 : 14, weight: .medium))
+                    .font(.system(size: metrics.caption, weight: .medium))
                     .opacity(0.7)
             }
             .foregroundStyle(.white)
@@ -77,32 +103,35 @@ struct BreakCardView: View {
     }
 
     private var exerciseBox: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 7) {
             if let exercise = session.exercise {
-                HStack(spacing: 12) {
+                HStack(spacing: metrics.compactButtons ? 9 : 12) {
                     Image(systemName: exercise.symbol)
-                        .font(.system(size: large ? 22 : 18, weight: .semibold))
+                        .font(.system(size: metrics.body + 3, weight: .semibold))
                         .foregroundStyle(theme.gradient)
-                        .frame(width: 30)
+                        .frame(width: metrics.body + 12)
                     Text(exercise.text)
-                        .font(.system(size: large ? 18 : 15, weight: .semibold))
+                        .font(.system(size: metrics.body, weight: .semibold))
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.85)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 13)
+                .padding(.horizontal, metrics.compactButtons ? 12 : 16)
+                .padding(.vertical, metrics.compactButtons ? 9 : 13)
                 .frame(maxWidth: .infinity)
-                .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .strokeBorder(.white.opacity(0.18), lineWidth: 0.75)
                 )
             }
-            if !session.type.message.isEmpty {
+            if !session.type.message.isEmpty, session.exercise == nil || metrics.showsMessageWithExercise {
                 Text(session.type.message)
-                    .font(.system(size: large ? 15 : 13))
+                    .font(.system(size: metrics.body - 2))
                     .multilineTextAlignment(.center)
                     .opacity(0.72)
+                    .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -111,50 +140,62 @@ struct BreakCardView: View {
 
     @ViewBuilder
     private var controls: some View {
+        let compact = metrics.compactButtons
         if session.strict {
             Label("Strict mode açık: bu mola atlanamaz.", systemImage: "lock.fill")
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: compact ? 11.5 : 13, weight: .medium))
                 .foregroundStyle(.white.opacity(0.75))
-                .padding(.top, 4)
+                .multilineTextAlignment(.center)
         } else if session.isPreview {
             Button("Kapat") { app.scheduler.end(.cancelled) }
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(SoftButtonStyle(compact: compact))
         } else {
-            VStack(spacing: 12) {
-                HStack(spacing: 10) {
+            VStack(spacing: compact ? 8 : 12) {
+                HStack(spacing: compact ? 7 : 10) {
                     Button {
                         app.scheduler.end(.skipped)
                     } label: {
-                        Label("Atla", systemImage: "forward.end.fill").frame(maxWidth: .infinity)
+                        buttonLabel("Atla", symbol: "forward.end.fill")
                     }
-                    .buttonStyle(SoftButtonStyle())
+                    .buttonStyle(SoftButtonStyle(compact: compact))
 
                     Button {
                         app.scheduler.end(.finishedEarly)
                     } label: {
-                        Label("Bitir", systemImage: "checkmark").frame(maxWidth: .infinity)
+                        buttonLabel("Bitir", symbol: "checkmark")
                     }
-                    .buttonStyle(SoftButtonStyle(colors: theme.colors))
+                    .buttonStyle(SoftButtonStyle(colors: theme.colors, compact: compact))
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Label("Ertele", systemImage: "clock.arrow.circlepath")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: compact ? 11.5 : 13, weight: .medium))
                         .foregroundStyle(.white.opacity(0.8))
                     Button("5 dk") { app.scheduler.end(.snoozed(minutes: 5)) }
                     Button("10 dk") { app.scheduler.end(.snoozed(minutes: 10)) }
                 }
-                .buttonStyle(SoftButtonStyle(compact: true))
+                .buttonStyle(SoftButtonStyle(compact: true, small: compact))
             }
         }
     }
 
+    /// Küçük kartta yalnızca yazı (Almanca "Überspringen" ikonla sığmıyor), büyük kartta ikon + yazı.
+    @ViewBuilder
+    private func buttonLabel(_ title: LocalizedStringKey, symbol: String) -> some View {
+        if metrics.compactButtons {
+            Text(title).lineLimit(1).minimumScaleFactor(0.85).frame(maxWidth: .infinity)
+        } else {
+            Label(title, systemImage: symbol).lineLimit(1).frame(maxWidth: .infinity)
+        }
+    }
+
     private var finishedText: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 5) {
             Text("Molan bitti")
-                .font(.system(size: large ? 30 : 24, weight: .bold, design: .rounded))
+                .font(.system(size: metrics.title, weight: .bold, design: .rounded))
             Text("İyi çalışmalar, kaldığın yerden devam.")
-                .font(.system(size: large ? 16 : 14))
+                .font(.system(size: metrics.body - 1))
+                .multilineTextAlignment(.center)
                 .opacity(0.75)
         }
         .foregroundStyle(.white)
@@ -171,7 +212,7 @@ struct PopupBreakView: View {
 
     var body: some View {
         BreakCardView(session: session)
-            .background { GlassPanelBackground(theme: session.type.theme, cornerRadius: 38) }
+            .background { GlassPanelBackground(theme: session.type.theme, cornerRadius: 30) }
             .scaleEffect(appeared || reducedMotion ? 1 : 0.92)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onAppear {
@@ -203,7 +244,8 @@ struct GlassPanelBackground: View {
                 lineWidth: 1
             )
         }
-        .shadow(color: theme.glow.opacity(0.5), radius: 28, y: 10)
+        // Renkli dış parlama yok: pencere kenarında kesilip köşeli bir kutu gibi görünüyordu.
+        .shadow(color: .black.opacity(0.28), radius: 10, y: 4)
     }
 }
 
@@ -223,7 +265,7 @@ struct OverlayBreakView: View {
                 BehindWindowBlur(material: .fullScreenUI)
                 Color.black.opacity(0.42)
                 blobs(in: geo.size)
-                BreakCardView(session: session, large: true)
+                BreakCardView(session: session, metrics: .overlay)
                     .background { cardGlass }
                     .scaleEffect(appeared || reducedMotion ? 1 : 0.94)
             }
@@ -248,7 +290,7 @@ struct OverlayBreakView: View {
                 lineWidth: 1
             )
         }
-        .shadow(color: theme.glow.opacity(0.45), radius: 60)
+        .shadow(color: theme.glow.opacity(0.28), radius: 40)
     }
 
     /// Arkada yavaşça süzülen renk bulutları.
@@ -270,7 +312,7 @@ struct OverlayBreakView: View {
 // MARK: - Banner
 
 struct BannerBreakView: View {
-    static let width: CGFloat = 390
+    static let width: CGFloat = 360
 
     let session: BreakSession
     @Environment(AppState.self) private var app
@@ -318,7 +360,7 @@ struct BannerBreakView: View {
         .animation(reducedMotion ? nil : .spring(duration: 0.45), value: session.finished)
         .offset(x: appeared || reducedMotion ? 0 : Self.width + 60)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.top, 14)
+        .padding(.top, 22)
         .onAppear {
             withAnimation(reducedMotion ? nil : .spring(duration: 0.6, bounce: 0.25)) { appeared = true }
         }
@@ -356,7 +398,7 @@ struct BannerBreakView: View {
 // MARK: - Mola yaklaşıyor
 
 struct PreWarningView: View {
-    static let width: CGFloat = 380
+    static let width: CGFloat = 330
 
     @Environment(AppState.self) private var app
     @ReducedMotion private var reducedMotion
@@ -368,13 +410,13 @@ struct PreWarningView: View {
         let warning = app.scheduler.preWarning ?? last
         let theme = warning?.type.theme ?? .violet
         HStack(spacing: 12) {
-            GlossyIcon(symbol: warning?.type.symbol ?? "bell.fill", theme: theme, size: 38)
+            GlossyIcon(symbol: warning?.type.symbol ?? "bell.fill", theme: theme, size: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Mola yaklaşıyor")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
                 if let warning {
                     Text("\(warning.type.title) · \(warning.secondsLeft) sn sonra")
-                        .font(.system(size: 12.5))
+                        .font(.system(size: 11.5))
                         .monospacedDigit()
                         .opacity(0.8)
                         .lineLimit(1)
@@ -384,16 +426,16 @@ struct PreWarningView: View {
             Spacer(minLength: 0)
             if !app.settings.value.strictMode {
                 Button("5 dk ertele") { app.scheduler.snoozeUpcoming(minutes: 5) }
-                    .buttonStyle(SoftButtonStyle(compact: true))
+                    .buttonStyle(SoftButtonStyle(compact: true, small: true))
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
         .frame(width: Self.width)
-        .background { GlassPanelBackground(theme: theme, cornerRadius: 24) }
+        .background { GlassPanelBackground(theme: theme, cornerRadius: 20) }
         .offset(y: appeared || reducedMotion ? 0 : -90)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.top, 12)
+        .padding(.top, 22)
         .onAppear {
             last = app.scheduler.preWarning
             withAnimation(reducedMotion ? nil : .spring(duration: 0.5, bounce: 0.25)) { appeared = true }

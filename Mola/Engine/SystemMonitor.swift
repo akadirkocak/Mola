@@ -43,6 +43,9 @@ final class SystemMonitor {
                 guard let self else { return }
                 let wasAway = self.isAway
                 change(self)
+                #if DEBUG
+                print("  sistem olayı: \(name.rawValue) → kilit=\(self.isLocked) uyku=\(self.isAsleep) ekranUyku=\(self.isScreenAsleep) oturumPasif=\(self.isSessionInactive)")
+                #endif
                 self.awayChanged(from: wasAway)
             }
         }

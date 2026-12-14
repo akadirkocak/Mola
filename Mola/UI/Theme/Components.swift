@@ -223,15 +223,17 @@ struct SoftButtonStyle: ButtonStyle {
     var onDark = true
     var compact = false
     var circular = false
+    /// En küçük boy (erteleme butonları).
+    var small = false
 
     func makeBody(configuration: Configuration) -> some View {
         let filled = colors != nil
         let shape = Capsule()
         configuration.label
-            .font(.system(size: compact ? 12.5 : 14.5, weight: .semibold))
+            .font(.system(size: small ? 11.5 : (compact ? 12.5 : 14.5), weight: .semibold))
             .foregroundStyle(filled || onDark ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
-            .padding(.horizontal, circular ? (compact ? 8 : 11) : (compact ? 12 : 16))
-            .padding(.vertical, compact ? (circular ? 8 : 6) : 10)
+            .padding(.horizontal, circular ? (compact ? 8 : 11) : (small ? 9 : (compact ? 12 : 16)))
+            .padding(.vertical, small ? 4 : (compact ? (circular ? 8 : 6) : 10))
             .background {
                 if let colors {
                     shape.fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -242,7 +244,7 @@ struct SoftButtonStyle: ButtonStyle {
                 }
             }
             .overlay(shape.strokeBorder(filled || onDark ? Color.white.opacity(0.3) : Color.primary.opacity(0.08), lineWidth: 0.75))
-            .shadow(color: (colors?[min(1, (colors?.count ?? 1) - 1)] ?? .clear).opacity(0.5), radius: 10, y: 4)
+            .shadow(color: (colors?[min(1, (colors?.count ?? 1) - 1)] ?? .clear).opacity(0.35), radius: 6, y: 2)
             .opacity(configuration.isPressed ? 0.7 : 1)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(duration: 0.2), value: configuration.isPressed)

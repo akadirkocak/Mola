@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         AppState.shared.start()
         #if DEBUG
-        DebugTools.runDemoIfRequested()
+        DebugTools.runScriptIfRequested()
         #endif
     }
 

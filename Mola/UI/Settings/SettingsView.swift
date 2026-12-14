@@ -54,13 +54,17 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 }
 
 struct SettingsView: View {
-    @State private var selection: SettingsPage? = .general
+    @Environment(AppState.self) private var app
 
-    private var page: SettingsPage { selection ?? .general }
+    private var page: SettingsPage { app.settingsPage }
+
+    private var selection: Binding<SettingsPage?> {
+        Binding(get: { app.settingsPage }, set: { if let new = $0 { app.settingsPage = new } })
+    }
 
     var body: some View {
         NavigationSplitView {
-            List(SettingsPage.allCases, selection: $selection) { item in
+            List(SettingsPage.allCases, selection: selection) { item in
                 HStack(spacing: 10) {
                     GlossyIcon(symbol: item.symbol, colors: item.colors, size: 26)
                     Text(item.title)

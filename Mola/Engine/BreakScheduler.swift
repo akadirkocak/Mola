@@ -181,7 +181,8 @@ final class BreakScheduler {
             return
         }
         session.update(now: now)
-        if session.remaining <= 0 { end(.completed, now: now) }
+        // Tık birkaç milisaniye erken gelebilir; mola bir saniye uzamasın.
+        if session.remaining <= 0.15 { end(.completed, now: now) }
     }
 
     // MARK: - Mola başlat / bitir

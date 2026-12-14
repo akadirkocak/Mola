@@ -3,6 +3,7 @@ import SwiftUI
 /// Menü çubuğundaki ikon ve kalan süre.
 struct MenuBarLabel: View {
     @Environment(AppState.self) private var app
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         let scheduler = app.scheduler
@@ -11,6 +12,10 @@ struct MenuBarLabel: View {
             if app.settings.value.showMenuBarCountdown, let text = text(scheduler) {
                 Text(text).monospacedDigit()
             }
+        }
+        .onAppear {
+            // Etiket uygulama boyunca yaşar; pencere açma eylemini AppState'e verir.
+            app.openSettingsWindow = { openWindow(id: SettingsWindow.id) }
         }
     }
 
@@ -41,6 +46,7 @@ struct MenuBarView: View {
 
     @Environment(AppState.self) private var app
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.colorScheme) private var colorScheme
     @ReducedMotion private var reducedMotion
 
     private var scheduler: BreakScheduler { app.scheduler }
@@ -59,6 +65,22 @@ struct MenuBarView: View {
             footer
         }
         .frame(width: Self.width)
+        .background { panelBackground }
+    }
+
+    /// Panelin tamamını kaplayan derin gradyan; sıradaki molanın rengini hafifçe taşır.
+    private var panelBackground: some View {
+        let dark = colorScheme == .dark
+        let base = dark
+            ? [Color(hex: 0x1B1640), Color(hex: 0x15122E), Color(hex: 0x231544)]
+            : [Color(hex: 0xF6F3FF), Color(hex: 0xEEF4FF), Color(hex: 0xFBF0FA)]
+        return ZStack {
+            LinearGradient(colors: base, startPoint: .top, endPoint: .bottom)
+            GlowSpot(color: headerColors[1].opacity(dark ? 0.30 : 0.22), diameter: 420).offset(x: -110, y: -40)
+            GlowSpot(color: Brand.colors[2].opacity(dark ? 0.22 : 0.16), diameter: 380).offset(x: 140, y: 250)
+        }
+        .opacity(dark ? 0.92 : 0.9)
+        .animation(reducedMotion ? nil : .easeInOut(duration: 0.6), value: headerColors)
     }
 
     // MARK: Başlık
@@ -327,8 +349,8 @@ struct MenuBarView: View {
     private var footer: some View {
         HStack {
             Button {
-                openWindow(id: SettingsWindow.id)
-                NSApp.activate()
+                app.openSettingsWindow = { openWindow(id: SettingsWindow.id) }
+                app.showSettings()
             } label: {
                 Label("Ayarlar", systemImage: "gearshape.fill")
             }
@@ -396,7 +418,8 @@ private struct BreakRow: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
-        .background(.primary.opacity(hovering ? 0.07 : 0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(.primary.opacity(hovering ? 0.10 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.primary.opacity(0.07), lineWidth: 0.75))
         .onHover { hovering = $0 }
     }
 }
@@ -426,6 +449,7 @@ private struct StatPill: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(color.opacity(0.22), lineWidth: 0.75))
     }
 }

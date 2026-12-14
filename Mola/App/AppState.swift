@@ -16,10 +16,21 @@ final class AppState {
     @ObservationIgnored private var activity: NSObjectProtocol?
     @ObservationIgnored private var started = false
 
+    /// Ayarlar penceresinde açık olan sayfa.
+    var settingsPage: SettingsPage = .general
+    /// Ayarlar penceresini açar; menü çubuğu etiketi SwiftUI'nin `openWindow` eylemini buraya kaydeder.
+    @ObservationIgnored var openSettingsWindow: (() -> Void)?
+
+    func showSettings(_ page: SettingsPage? = nil) {
+        if let page { settingsPage = page }
+        openSettingsWindow?()
+        NSApp.activate()
+    }
+
     private init() {
         #if DEBUG
-        if CommandLine.arguments.contains("--snapshot") {
-            // Görünüm dökümü gerçek ayarlara ve istatistiğe dokunmaz.
+        if CommandLine.arguments.contains("--snapshot") || CommandLine.arguments.contains("--sandbox") {
+            // Görünüm dökümü ve testler gerçek ayarlara ve istatistiğe dokunmaz.
             let suite = "app.mola.snapshot"
             let defaults = UserDefaults(suiteName: suite)!
             defaults.removePersistentDomain(forName: suite)
