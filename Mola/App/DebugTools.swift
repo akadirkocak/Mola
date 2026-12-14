@@ -74,7 +74,7 @@ enum DebugTools {
                 for action in actions where action.time == second { perform(action.parts, sandbox: sandbox) }
                 let scheduler = app.scheduler
                 let session = scheduler.session
-                let windows = NSApp.windows.filter { $0.isVisible && !$0.className.contains("StatusBar") }.map {
+                let windows = NSApp.windows.filter { $0.isVisible && !$0.className.contains("NSStatusBarWindow") }.map {
                     "\($0.className) #\($0.windowNumber) L\($0.level.rawValue) a\(String(format: "%.1f", $0.alphaValue)) key=\($0.isKeyWindow) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))"
                 }
                 let today = app.stats.today
@@ -107,14 +107,40 @@ enum DebugTools {
         case "menu":
             for window in NSApp.windows where window.className.contains("StatusBar") {
                 if let button = findButton(in: window.contentView) {
-                    // (Fare olayı göndermek butonun izleme döngüsünde takılıyor; performClick kullanılır.)
-                    NSApp.activate()
-                    button.performClick(nil)
-                    print("  menu: \(button.className) tıklandı, eylem=\(String(describing: button.action))")
+                    // Buton fareyi kendi izleme döngüsünde bekler. "Bırakma" olayı önceden
+                    // kuyruğa konur; yoksa "basma" olayı döngüde takılı kalır.
+                    let center = button.convert(NSPoint(x: button.bounds.midX, y: button.bounds.midY), to: nil)
+                    func mouse(_ type: NSEvent.EventType) -> NSEvent? {
+                        NSEvent.mouseEvent(
+                            with: type, location: center, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                            windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0
+                        )
+                    }
+                    if let down = mouse(.leftMouseDown), let up = mouse(.leftMouseUp) {
+                        NSApp.postEvent(up, atStart: false)
+                        window.sendEvent(down)
+                        print("  menu: durum çubuğu ikonuna tıklandı")
+                    }
                     return
                 }
             }
             print("  menu: durum çubuğu butonu bulunamadı")
+        case "menuinfo":
+            for window in NSApp.windows {
+                let item = window.className.contains("StatusBar") ? (window.value(forKey: "statusItem") as? NSStatusItem) : nil
+                print("  pencere \(window.className) görünür=\(window.isVisible) \(Int(window.frame.width))x\(Int(window.frame.height)) öğe=\(item != nil) eylem=\(String(describing: item?.button?.action)) hedef=\(item?.button?.target.map { String(describing: type(of: $0)) } ?? "-")")
+            }
+        case "menuopen":
+            // Gerçek durum öğesinin eylemini çağırır (MenuBarExtra'nın tıklama yolu).
+            for window in NSApp.windows where window.className.contains("StatusBar") {
+                if let item = window.value(forKey: "statusItem") as? NSStatusItem, let button = item.button, let action = button.action {
+                    NSApp.activate()
+                    button.sendAction(action, to: button.target)
+                    print("  menuopen: eylem gönderildi")
+                    return
+                }
+            }
+            print("  menuopen: eylemi olan durum öğesi yok")
         case "menuwindow":
             // MenuBarExtra penceresi koddan açılamıyor; aynı görünüm test penceresinde gösterilir.
             let hosting = NSHostingView(rootView: AppRoot { MenuBarView() })

@@ -1,3 +1,4 @@
+import os
 import SwiftUI
 
 /// Menü çubuğundaki ikon ve kalan süre.
@@ -47,9 +48,26 @@ struct MenuBarView: View {
     @Environment(AppState.self) private var app
     @Environment(\.openWindow) private var openWindow
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dismiss) private var dismiss
     @ReducedMotion private var reducedMotion
+    @State private var panelAnchor = PanelAnchor()
 
     private var scheduler: BreakScheduler { app.scheduler }
+
+    /// Menü çubuğu panelini kapatır (Ayarlar açılınca ya da mola başlatılınca).
+    /// Önce SwiftUI'nin kendi yolu denenir; panel yine de açıksa pencere doğrudan kapatılır.
+    private func closePanel() {
+        let window = panelAnchor.view?.window
+        dismiss()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+            if let window, window.isVisible {
+                window.close()
+                menuLog.notice("panel kapatıldı: pencere doğrudan")
+            } else {
+                menuLog.notice("panel kapatıldı: dismiss")
+            }
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -66,6 +84,7 @@ struct MenuBarView: View {
         }
         .frame(width: Self.width)
         .background { panelBackground }
+        .background { PanelAnchorView(anchor: panelAnchor) }
     }
 
     /// Panelin tamamını kaplayan derin gradyan; sıradaki molanın rengini hafifçe taşır.
@@ -268,6 +287,7 @@ struct MenuBarView: View {
                     size: 84
                 ) {
                     scheduler.startNow()
+                    closePanel()
                 }
                 .disabled(scheduler.session != nil || scheduler.enabledTypes.isEmpty)
                 .opacity(scheduler.session != nil || scheduler.enabledTypes.isEmpty ? 0.45 : 1)
@@ -283,7 +303,7 @@ struct MenuBarView: View {
     private var breakRows: some View {
         VStack(spacing: 6) {
             ForEach(scheduler.enabledTypes) { type in
-                BreakRow(type: type)
+                BreakRow(type: type, onStart: closePanel)
             }
         }
     }
@@ -352,6 +372,7 @@ struct MenuBarView: View {
         HStack {
             Button {
                 app.openSettingsWindow = { openWindow(id: SettingsWindow.id) }
+                closePanel()
                 app.showSettings()
             } label: {
                 Label("Ayarlar", systemImage: "gearshape.fill")
@@ -374,6 +395,7 @@ struct MenuBarView: View {
 /// Bir mola türünün kalan süresi; üstüne gelince "şimdi başlat" butonu çıkar.
 private struct BreakRow: View {
     let type: BreakType
+    var onStart: () -> Void = {}
     @Environment(AppState.self) private var app
     @ReducedMotion private var reducedMotion
     @State private var hovering = false
@@ -406,6 +428,7 @@ private struct BreakRow: View {
             }
             Button {
                 scheduler.startNow(type)
+                onStart()
             } label: {
                 Image(systemName: "play.fill")
                     .font(.system(size: 10, weight: .bold))
@@ -453,5 +476,26 @@ private struct StatPill: View {
         .padding(.vertical, 8)
         .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(color.opacity(0.22), lineWidth: 0.75))
+    }
+}
+
+private let menuLog = Logger(subsystem: "app.mola.Mola", category: "menu")
+
+/// Panelin hangi pencerede durduğunu bulmak için görünmez bir çapa.
+private final class PanelAnchor {
+    weak var view: NSView?
+}
+
+private struct PanelAnchorView: NSViewRepresentable {
+    let anchor: PanelAnchor
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        anchor.view = view
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        anchor.view = view
     }
 }
