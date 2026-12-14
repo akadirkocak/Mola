@@ -60,11 +60,10 @@ struct MenuBarView: View {
         let window = panelAnchor.view?.window
         dismiss()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+            // Yedek yol: ölçümde (macOS 27.2) dismiss() tek başına yetti, burası çalışmadı.
             if let window, window.isVisible {
                 window.close()
-                menuLog.notice("panel kapatıldı: pencere doğrudan")
-            } else {
-                menuLog.notice("panel kapatıldı: dismiss")
+                menuLog.notice("menu panel closed through the window fallback")
             }
         }
     }
