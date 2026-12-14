@@ -44,7 +44,7 @@ Choose a style for each break type: a banner that stays out of the way, a compac
 
 ## Install
 
-1. Download `Mola-1.0.dmg` from the [latest release](https://github.com/akadirkocak/Mola/releases/latest).
+1. Download the DMG from the [latest release](https://github.com/akadirkocak/Mola/releases/latest).
 2. Open the DMG and drag **Mola** onto **Applications**.
 3. Open Mola from Applications. macOS blocks it the first time, because the app is not notarized by Apple.
 4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. This is needed only once.
