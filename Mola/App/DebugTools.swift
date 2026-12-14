@@ -59,7 +59,7 @@ enum DebugTools {
                 let scheduler = app.scheduler
                 let session = scheduler.session
                 let windows = NSApp.windows.filter { $0.isVisible && !$0.className.contains("StatusBar") }.map {
-                    "\($0.className) L\($0.level.rawValue) a\(String(format: "%.1f", $0.alphaValue)) key=\($0.isKeyWindow) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))"
+                    "\($0.className) #\($0.windowNumber) L\($0.level.rawValue) a\(String(format: "%.1f", $0.alphaValue)) key=\($0.isKeyWindow) \(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))"
                 }
                 let today = app.stats.today
                 print("t=\(second) durum=\(scheduler.status) uyarı=\(scheduler.preWarning.map { "\($0.secondsLeft)" } ?? "-") kalan=\(session.map { String(format: "%.0f", $0.remaining) } ?? "-") bitti=\(session?.finished ?? false) sayaç=\(scheduler.nextBreak.map { Int(scheduler.remaining($0)) } ?? -1) ist=\(today.taken)/\(today.skipped)/\(today.snoozed) aktif=\(NSApp.isActive) öndeki=\(NSWorkspace.shared.frontmostApplication?.localizedName ?? "?") pencere=\(windows)")

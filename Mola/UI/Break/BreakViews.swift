@@ -340,9 +340,10 @@ struct BannerBreakView: View {
                 Text(session.finished ? String(localized: "Molan bitti") : session.type.title)
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                 Text(subtitle)
-                    .font(.system(size: 12.5))
+                    .font(.system(size: 12))
                     .opacity(0.8)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.9)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(.white)
