@@ -4,8 +4,16 @@ import SwiftUI
 struct MolaApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
+    private static var showsMenuBarItem: Bool {
+        #if DEBUG
+        return !DebugTools.isHeadless
+        #else
+        return true
+        #endif
+    }
+
     var body: some Scene {
-        MenuBarExtra {
+        MenuBarExtra(isInserted: .constant(Self.showsMenuBarItem)) {
             AppRoot { MenuBarView() }
         } label: {
             AppRoot { MenuBarLabel() }

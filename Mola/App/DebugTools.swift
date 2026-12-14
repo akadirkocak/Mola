@@ -7,6 +7,12 @@ import SwiftUI
 ///   Mola --snapshot <klasör>   görünümleri PNG olarak yazar
 ///   Mola --sandbox --do …      gerçek pencerelerle test (bkz. runScriptIfRequested)
 enum DebugTools {
+    /// Pencere açmayan test kipleri: menü çubuğuna ikon koymaz.
+    static let isHeadless: Bool = {
+        let args = CommandLine.arguments
+        return args.contains("--snapshot") || args.contains("--selftest") || args.contains("--print-language")
+    }()
+
     /// true dönerse uygulama normal başlatılmaz.
     static func handleLaunchArguments() -> Bool {
         let args = CommandLine.arguments
@@ -19,8 +25,13 @@ enum DebugTools {
             exit(SelfTest.run() ? 0 : 1)
         }
         if let index = args.firstIndex(of: "--snapshot"), args.count > index + 1 {
-            Snapshot.run(directory: URL(fileURLWithPath: args[index + 1]))
-            exit(0)
+            // Ana döngüyü kilitlemeden çalışır; yoksa sistem uygulamayı "yanıt vermiyor" sayar.
+            let directory = URL(fileURLWithPath: args[index + 1])
+            Task { @MainActor in
+                await Snapshot.run(directory: directory)
+                exit(0)
+            }
+            return true
         }
         return false
     }
@@ -435,7 +446,7 @@ enum SelfTest {
 // MARK: - Görünüm dökümü
 
 enum Snapshot {
-    static func run(directory: URL) {
+    static func run(directory: URL) async {
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let app = AppState.shared
         let scheduler = app.scheduler
@@ -452,14 +463,14 @@ enum Snapshot {
 
         for scheme in [ColorScheme.light, .dark] {
             let tag = scheme == .dark ? "dark" : "light"
-            write(MenuBarView().background(.background), size: nil, scheme: scheme, to: directory, name: "menu-\(tag)")
+            await write(MenuBarView().background(.background), size: nil, scheme: scheme, to: directory, name: "menu-\(tag)")
             for page in SettingsPage.allCases {
-                write(SettingsDetailPreview(page: page), size: CGSize(width: 680, height: 760), scheme: scheme, to: directory, name: "settings-\(page.rawValue)-\(tag)")
+                await write(SettingsDetailPreview(page: page), size: CGSize(width: 680, height: 760), scheme: scheme, to: directory, name: "settings-\(page.rawValue)-\(tag)")
             }
         }
 
-        write(SettingsView(), size: CGSize(width: 900, height: 680), scheme: .dark, to: directory, name: "settings-window-dark")
-        write(PreWarningDemo().background(Color(hex: 0x1B1F3A)), size: CGSize(width: 390, height: 100), scheme: .dark, to: directory, name: "prewarning")
+        await write(SettingsView(), size: CGSize(width: 900, height: 680), scheme: .dark, to: directory, name: "settings-window-dark")
+        await write(PreWarningDemo().background(Color(hex: 0x1B1F3A)), size: CGSize(width: 390, height: 100), scheme: .dark, to: directory, name: "prewarning")
 
         let types = app.settings.value.breakTypes
         let exercises = app.settings.value.exercises
@@ -467,17 +478,17 @@ enum Snapshot {
             let session = BreakSession(type: type, exercise: exercises.first { $0.category == type.category }, isPreview: false, strict: false)
             session.remaining = session.total * 0.62
             let backdrop = LinearGradient(colors: [Color(hex: 0x1B1F3A), Color(hex: 0x2A2440)], startPoint: .top, endPoint: .bottom)
-            write(PopupBreakView(session: session).background(backdrop), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-\(type.category.rawValue)")
-            write(BannerBreakView(session: session).background(backdrop), size: CGSize(width: 420, height: 150), scheme: .dark, to: directory, name: "banner-\(type.category.rawValue)")
-            write(OverlayBreakView(session: session).background(backdrop), size: CGSize(width: 1440, height: 900), scheme: .dark, to: directory, name: "overlay-\(type.category.rawValue)")
+            await write(PopupBreakView(session: session).background(backdrop), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-\(type.category.rawValue)")
+            await write(BannerBreakView(session: session).background(backdrop), size: CGSize(width: 420, height: 150), scheme: .dark, to: directory, name: "banner-\(type.category.rawValue)")
+            await write(OverlayBreakView(session: session).background(backdrop), size: CGSize(width: 1440, height: 900), scheme: .dark, to: directory, name: "overlay-\(type.category.rawValue)")
         }
         if let type = types.first {
             let done = BreakSession(type: type, exercise: nil, isPreview: false, strict: false)
             done.remaining = 0
             done.finished = true
-            write(PopupBreakView(session: done).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-finished")
+            await write(PopupBreakView(session: done).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-finished")
             let strict = BreakSession(type: type, exercise: exercises.first, isPreview: false, strict: true)
-            write(PopupBreakView(session: strict).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-strict")
+            await write(PopupBreakView(session: strict).background(Color(hex: 0x1B1F3A)), size: CGSize(width: 380, height: 520), scheme: .dark, to: directory, name: "popup-strict")
         }
         print("Dökümler: \(directory.path)")
     }
@@ -493,7 +504,7 @@ enum Snapshot {
         }
     }
 
-    private static func write<V: View>(_ view: V, size: CGSize?, scheme: ColorScheme, to directory: URL, name: String) {
+    private static func write<V: View>(_ view: V, size: CGSize?, scheme: ColorScheme, to directory: URL, name: String) async {
         let root = AppRoot { view.environment(\.colorScheme, scheme) }
         let hosting = NSHostingView(rootView: root)
         let finalSize = size ?? hosting.fittingSize
@@ -508,7 +519,7 @@ enum Snapshot {
         hosting.frame = NSRect(origin: .zero, size: finalSize)
         hosting.layoutSubtreeIfNeeded()
         // onAppear animasyonları otursun
-        RunLoop.main.run(until: Date().addingTimeInterval(0.9))
+        try? await Task.sleep(for: .milliseconds(900))
         guard let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) else { return }
         hosting.cacheDisplay(in: hosting.bounds, to: rep)
         if let data = rep.representation(using: .png, properties: [:]) {
