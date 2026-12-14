@@ -1,0 +1,1788 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "%@ saatine kadar hatırlatma yok.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis %@ Uhr keine Erinnerungen."
+          }
+        }
+      }
+    },
+    "%@ · %lld sn sonra": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · in %2$lld Sek."
+          }
+        }
+      }
+    },
+    "%lld dk": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Min."
+          }
+        }
+      }
+    },
+    "%lld dk %lld sn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Min. %2$lld Sek."
+          }
+        }
+      }
+    },
+    "%lld gün seri": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tag in Folge"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tage in Folge"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Sek."
+          }
+        }
+      }
+    },
+    "1 saat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Std."
+          }
+        }
+      }
+    },
+    "10 dk": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 Min."
+          }
+        }
+      }
+    },
+    "20 saniyelik göz molası, okurken sürekli sıfırlanmasın diye bu süreden kısa boşluklar sayılmaz.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzere Lücken zählen nicht, damit die 20-Sekunden-Augenpause beim Lesen nicht ständig von vorn beginnt."
+          }
+        }
+      }
+    },
+    "20-20-20 kuralı: 20 saniye boyunca 6 metre uzağa bak.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20-20-20-Regel: Schau 20 Sekunden lang 6 Meter in die Ferne."
+          }
+        }
+      }
+    },
+    "30 dk": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Min."
+          }
+        }
+      }
+    },
+    "5 dk": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Min."
+          }
+        }
+      }
+    },
+    "5 dk ertele": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Min. später"
+          }
+        }
+      }
+    },
+    "Adsız": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Namen"
+          }
+        }
+      }
+    },
+    "Alınan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemacht"
+          }
+        }
+      }
+    },
+    "Animasyonları azalt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animationen reduzieren"
+          }
+        }
+      }
+    },
+    "Atla": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        }
+      }
+    },
+    "Atlanan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungen"
+          }
+        }
+      }
+    },
+    "Ayak bileklerini iki yöne çevir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreise die Fußgelenke in beide Richtungen."
+          }
+        }
+      }
+    },
+    "Ayarlar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        }
+      }
+    },
+    "Ayarlardan en az bir mola türünü aç.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere in den Einstellungen mindestens eine Pausenart."
+          }
+        }
+      }
+    },
+    "Ayağa kalk ve birkaç dakika yürü.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steh auf und geh ein paar Minuten."
+          }
+        }
+      }
+    },
+    "Ayağa kalk, biraz yürü ve esne.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steh auf, geh ein paar Schritte und dehne dich."
+          }
+        }
+      }
+    },
+    "Açık": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        }
+      }
+    },
+    "Banner": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banner"
+          }
+        }
+      }
+    },
+    "Başlangıç": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Başlık": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel"
+          }
+        }
+      }
+    },
+    "Bildirim": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis"
+          }
+        }
+      }
+    },
+    "Bildirim türü": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art des Hinweises"
+          }
+        }
+      }
+    },
+    "Bir bardak su iç.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trink ein Glas Wasser."
+          }
+        }
+      }
+    },
+    "Bitir": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Bitiş": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende"
+          }
+        }
+      }
+    },
+    "Boşta kalma": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaktivität"
+          }
+        }
+      }
+    },
+    "Boşta kalmayı mola say": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaktivität als Pause zählen"
+          }
+        }
+      }
+    },
+    "Bu grupta öneri yok. Mola ekranında yalnızca molanın mesajı görünür.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser Gruppe gibt es keine Übungen. In der Pause erscheint nur die Nachricht der Pause."
+          }
+        }
+      }
+    },
+    "Bu işlem geri alınamaz.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "Bu mola türü silinsin mi?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Pausenart löschen?"
+          }
+        }
+      }
+    },
+    "Bu molayı şimdi başlat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Pause jetzt starten"
+          }
+        }
+      }
+    },
+    "Bu öneri silinsin mi?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Übung löschen?"
+          }
+        }
+      }
+    },
+    "Bugün": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute"
+          }
+        }
+      }
+    },
+    "Bugün, son 7 gün ve serin.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute, die letzten 7 Tage und deine Serie."
+          }
+        }
+      }
+    },
+    "Bütün istatistikler silinsin mi?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die gesamte Statistik löschen?"
+          }
+        }
+      }
+    },
+    "Bütün öneriler varsayılana dönsün mü?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Übungen auf Standard zurücksetzen?"
+          }
+        }
+      }
+    },
+    "Dene": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testen"
+          }
+        }
+      }
+    },
+    "Derin bir nefes al, yavaşça ver.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atme tief ein und langsam aus."
+          }
+        }
+      }
+    },
+    "Devam et": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsetzen"
+          }
+        }
+      }
+    },
+    "Değişiklik Mola yeniden başlatılınca geçerli olur.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Änderung gilt nach einem Neustart von Mola."
+          }
+        }
+      }
+    },
+    "Dil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        }
+      }
+    },
+    "Dock ikonunu göster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol im Dock anzeigen"
+          }
+        }
+      }
+    },
+    "Duraklat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen aussetzen"
+          }
+        }
+      }
+    },
+    "Duraklatıldı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgesetzt"
+          }
+        }
+      }
+    },
+    "Egzersiz grubu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übungsgruppe"
+          }
+        }
+      }
+    },
+    "Egzersizler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übungen"
+          }
+        }
+      }
+    },
+    "Ekran kilidi ve uyku": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmsperre und Ruhezustand"
+          }
+        }
+      }
+    },
+    "Ekran kilitlenince veya Mac uyuyunca sayaçlar durur. Dönüşte, uzakta geçen süre bir molanın süresini karşılıyorsa o molanın sayacı sıfırdan başlar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei gesperrtem Bildschirm oder im Ruhezustand stehen die Zähler still. Warst du mindestens so lange weg, wie eine Pause dauert, beginnt der Zähler dieser Pause danach von vorn."
+          }
+        }
+      }
+    },
+    "En az 6 metre uzaktaki bir noktaya bak.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schau auf einen Punkt, der mindestens 6 Meter entfernt ist."
+          }
+        }
+      }
+    },
+    "En az boşta kalma süresi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindestdauer der Inaktivität"
+          }
+        }
+      }
+    },
+    "Ertele": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später"
+          }
+        }
+      }
+    },
+    "Ertelenen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschoben"
+          }
+        }
+      }
+    },
+    "Fare ve klavye yeterince uzun süre kullanılmazsa o molanın sayacı sıfırlanır.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werden Maus und Tastatur lange genug nicht benutzt, beginnt der Zähler dieser Pause von vorn."
+          }
+        }
+      }
+    },
+    "Genel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemein"
+          }
+        }
+      }
+    },
+    "Giriş Öğeleri'ni aç": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldeobjekte öffnen"
+          }
+        }
+      }
+    },
+    "Girişte otomatik başlat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei der Anmeldung automatisch starten"
+          }
+        }
+      }
+    },
+    "Grup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe"
+          }
+        }
+      }
+    },
+    "Görünüm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darstellung"
+          }
+        }
+      }
+    },
+    "Göz": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augen"
+          }
+        }
+      }
+    },
+    "Göz molası": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Augenpause"
+          }
+        }
+      }
+    },
+    "Gözlerini kapat ve dinlendir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließ die Augen und entspanne sie."
+          }
+        }
+      }
+    },
+    "Gözlerini yavaşça yukarı, aşağı, sağa ve sola hareket ettir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewege die Augen langsam nach oben, unten, rechts und links."
+          }
+        }
+      }
+    },
+    "Gül": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose"
+          }
+        }
+      }
+    },
+    "Gün": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
+          }
+        }
+      }
+    },
+    "Gün batımı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonnenuntergang"
+          }
+        }
+      }
+    },
+    "Gün seri": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage in Folge"
+          }
+        }
+      }
+    },
+    "Günler": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage"
+          }
+        }
+      }
+    },
+    "Hakkında": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Mola"
+          }
+        }
+      }
+    },
+    "Hareket": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegung"
+          }
+        }
+      }
+    },
+    "Hareket molası": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegungspause"
+          }
+        }
+      }
+    },
+    "Hatırlatma yok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Erinnerungen"
+          }
+        }
+      }
+    },
+    "Hatırlatmalar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen"
+          }
+        }
+      }
+    },
+    "Hatırlatmalar yalnızca bu saatlerde gelir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen kommen nur in diesen Zeiten."
+          }
+        }
+      }
+    },
+    "Henüz kayıt yok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Daten"
+          }
+        }
+      }
+    },
+    "Kalan süreyi menü çubuğunda göster": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restzeit in der Menüleiste anzeigen"
+          }
+        }
+      }
+    },
+    "Kapalı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        }
+      }
+    },
+    "Kapalıyken hatırlatmalar her gün, her saatte gelir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist das aus, kommen Erinnerungen an jedem Tag zu jeder Uhrzeit."
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "Kehribar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bernstein"
+          }
+        }
+      }
+    },
+    "Kendi eklediğin ve değiştirdiğin öneriler silinir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene und geänderte Übungen werden gelöscht."
+          }
+        }
+      }
+    },
+    "Mac'te oturum açınca Mola kendiliğinden çalışır.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola startet von selbst, wenn du dich am Mac anmeldest."
+          }
+        }
+      }
+    },
+    "Menekşe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violett"
+          }
+        }
+      }
+    },
+    "Menü çubuğu": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste"
+          }
+        }
+      }
+    },
+    "Menü çubuğu, uyarılar ve görünüm.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüleiste, Vorwarnung und Darstellung."
+          }
+        }
+      }
+    },
+    "Mesaj": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachricht"
+          }
+        }
+      }
+    },
+    "Mola": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Mola Ayarları": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola – Einstellungen"
+          }
+        }
+      }
+    },
+    "Mola başlarken ses çal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton beim Beginn der Pause"
+          }
+        }
+      }
+    },
+    "Mola bitince": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Ende der Pause"
+          }
+        }
+      }
+    },
+    "Mola ekranında gösterilen öneriler.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übungen, die in der Pause angezeigt werden."
+          }
+        }
+      }
+    },
+    "Mola ekranında her seferinde bu listeden farklı bir öneri gösterilir. Kapalı olanlar gösterilmez.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In jeder Pause wird eine andere Übung aus dieser Liste gezeigt. Ausgeschaltete erscheinen nicht."
+          }
+        }
+      }
+    },
+    "Mola ekranındaki öneriler bu gruptan seçilir.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Übungen in der Pause kommen aus dieser Gruppe."
+          }
+        }
+      }
+    },
+    "Mola süresi kadar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So lang wie die Pause"
+          }
+        }
+      }
+    },
+    "Mola süresince Atla, Ertele ve Bitir kapalıdır.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Pause sind Überspringen, Später und Beenden gesperrt."
+          }
+        }
+      }
+    },
+    "Mola sürüyor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause läuft"
+          }
+        }
+      }
+    },
+    "Mola türleri: sıklık, süre, bildirim ve ses.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausenarten: Abstand, Dauer, Hinweis und Ton."
+          }
+        }
+      }
+    },
+    "Mola türü ekle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausenart hinzufügen"
+          }
+        }
+      }
+    },
+    "Mola türü kapalı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Pausenart aktiv"
+          }
+        }
+      }
+    },
+    "Mola türü yok": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Pausenart"
+          }
+        }
+      }
+    },
+    "Mola türünü sil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausenart löschen"
+          }
+        }
+      }
+    },
+    "Mola yaklaşıyor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleich ist Pause"
+          }
+        }
+      }
+    },
+    "Mola'dan çık": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola beenden"
+          }
+        }
+      }
+    },
+    "Moladan önce uyar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor der Pause warnen"
+          }
+        }
+      }
+    },
+    "Molalar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen"
+          }
+        }
+      }
+    },
+    "Molan bitti": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause vorbei"
+          }
+        }
+      }
+    },
+    "Nane": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minze"
+          }
+        }
+      }
+    },
+    "Okyanus": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ozean"
+          }
+        }
+      }
+    },
+    "Omuzlarını ve boynunu esnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dehne Schultern und Nacken."
+          }
+        }
+      }
+    },
+    "Otomatik başlatma ve boşta kalma algılama.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatischer Start und Erkennung von Inaktivität."
+          }
+        }
+      }
+    },
+    "Parmak ucunda 15 kez yüksel (baldır).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stell dich 15-mal auf die Zehenspitzen (Waden)."
+          }
+        }
+      }
+    },
+    "Popup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popup"
+          }
+        }
+      }
+    },
+    "Pzt–Cum 08:00–18:00 yap": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Mo–Fr 08:00–18:00 setzen"
+          }
+        }
+      }
+    },
+    "Renk teması": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe"
+          }
+        }
+      }
+    },
+    "Seri: en az bir mola alınan ardışık günler. Atlanan ve ertelenen molalar seriyi bozmaz.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie: aufeinanderfolgende Tage mit mindestens einer gemachten Pause. Übersprungene und verschobene Pausen unterbrechen die Serie nicht."
+          }
+        }
+      }
+    },
+    "Ses": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton"
+          }
+        }
+      }
+    },
+    "Ses çal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton abspielen"
+          }
+        }
+      }
+    },
+    "Sesi dinle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton anhören"
+          }
+        }
+      }
+    },
+    "Sil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        }
+      }
+    },
+    "Silinen mola türü geri getirilemez.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine gelöschte Pausenart lässt sich nicht wiederherstellen."
+          }
+        }
+      }
+    },
+    "Sistem": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Sistem Ayarları'nda onay bekliyor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf Bestätigung in den Systemeinstellungen."
+          }
+        }
+      }
+    },
+    "Sistem dili": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemsprache"
+          }
+        }
+      }
+    },
+    "Sistemdeki “Hareketi azalt” ayarı açıksa animasyonlar ayrıca azaltılır.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist in den Systemeinstellungen „Bewegung reduzieren“ aktiv, werden Animationen ebenfalls reduziert."
+          }
+        }
+      }
+    },
+    "Son 7 gün": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 7 Tage"
+          }
+        }
+      }
+    },
+    "Strict mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strenger Modus"
+          }
+        }
+      }
+    },
+    "Strict mode açık: bu mola atlanamaz.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strenger Modus: Diese Pause lässt sich nicht überspringen."
+          }
+        }
+      }
+    },
+    "Süre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dauer"
+          }
+        }
+      }
+    },
+    "Sürüm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "Sıfırla": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Sıklık": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abstand"
+          }
+        }
+      }
+    },
+    "Sıradaki mola": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Pause"
+          }
+        }
+      }
+    },
+    "Sırtını esnet: kollarını yukarı uzat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dehne den Rücken: Streck die Arme nach oben."
+          }
+        }
+      }
+    },
+    "Tam ekran": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollbild"
+          }
+        }
+      }
+    },
+    "Tür": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        }
+      }
+    },
+    "Uyarı süresi": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorwarnzeit"
+          }
+        }
+      }
+    },
+    "Varsayılan önerilere dön": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardübungen wiederherstellen"
+          }
+        }
+      }
+    },
+    "Varsayılana dön": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Yalnızca çalışma saatlerinde hatırlat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur in der Arbeitszeit erinnern"
+          }
+        }
+      }
+    },
+    "Yarına kadar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis morgen"
+          }
+        }
+      }
+    },
+    "Yarına kadar hatırlatma yok.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis morgen keine Erinnerungen."
+          }
+        }
+      }
+    },
+    "Yavaşça 10 kez göz kırp.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blinzle 10-mal langsam."
+          }
+        }
+      }
+    },
+    "Yeni mola": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Pause"
+          }
+        }
+      }
+    },
+    "Yeni öneri": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Übung"
+          }
+        }
+      }
+    },
+    "Zamanlama": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeiten"
+          }
+        }
+      }
+    },
+    "dakikada bir": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuten"
+          }
+        }
+      }
+    },
+    "dk": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Min."
+          }
+        }
+      }
+    },
+    "kaldı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "übrig"
+          }
+        }
+      }
+    },
+    "sn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sek."
+          }
+        }
+      }
+    },
+    "Çalışma Saatleri": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arbeitszeiten"
+          }
+        }
+      }
+    },
+    "Çalışma saati dışı": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Außerhalb der Arbeitszeit"
+          }
+        }
+      }
+    },
+    "Çalışma saatlerinde otomatik devam eder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Arbeitszeit geht es automatisch weiter."
+          }
+        }
+      }
+    },
+    "Çalışıyor": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        }
+      }
+    },
+    "Çıkış": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Öneri": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übung"
+          }
+        }
+      }
+    },
+    "Öneri ekle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übung hinzufügen"
+          }
+        }
+      }
+    },
+    "Öneriyi sil": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übung löschen"
+          }
+        }
+      }
+    },
+    "Önizleme": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau"
+          }
+        }
+      }
+    },
+    "İkon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol"
+          }
+        }
+      }
+    },
+    "İkonu değiştir": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbol ändern"
+          }
+        }
+      }
+    },
+    "İlk molandan sonra grafik burada görünür.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach deiner ersten Pause erscheint hier das Diagramm."
+          }
+        }
+      }
+    },
+    "İstatistik": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        }
+      }
+    },
+    "İstatistikleri sıfırla": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik zurücksetzen"
+          }
+        }
+      }
+    },
+    "İyi çalışmalar, kaldığın yerden devam.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter geht’s, wo du aufgehört hast."
+          }
+        }
+      }
+    },
+    "Şimdi mola ver": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt Pause machen"
+          }
+        }
+      }
+    },
+    "Şimdi yeniden başlat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt neu starten"
+          }
+        }
+      }
+    },
+    "Şu an": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade"
+          }
+        }
+      }
+    },
+    "Şu an: her zaman açık.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt: immer aktiv."
+          }
+        }
+      }
+    },
+    "Şu an: çalışma saati dışında.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt: außerhalb der Arbeitszeit."
+          }
+        }
+      }
+    },
+    "Şu an: çalışma saati içinde.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt: in der Arbeitszeit."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
