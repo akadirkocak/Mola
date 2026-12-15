@@ -381,20 +381,28 @@ struct MenuBarView: View {
                 closePanel()
                 app.showSettings()
             } label: {
-                Label("Ayarlar", systemImage: "gearshape.fill")
+                footerLabel("Ayarlar", symbol: "gearshape.fill")
             }
             Spacer()
             Button {
                 app.quit()
             } label: {
-                Label("Çıkış", systemImage: "power")
+                footerLabel("Çıkış", symbol: "power")
             }
         }
         .buttonStyle(.plain)
         .font(.system(size: 12.5, weight: .medium))
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 11)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+    }
+
+    private func footerLabel(_ title: LocalizedStringKey, symbol: String) -> some View {
+        Label(title, systemImage: symbol)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .contentShape(Capsule())
+            .hoverHighlight(Capsule(), strength: 0.1)
     }
 }
 
@@ -441,6 +449,7 @@ private struct BreakRow: View {
                     .foregroundStyle(.white)
                     .frame(width: 22, height: 22)
                     .background(type.theme.gradient, in: Circle())
+                    .hoverHighlight(Circle(), scale: 1.15, strength: 0)
             }
             .buttonStyle(PressScaleStyle())
             .help("Bu molayı şimdi başlat")
@@ -451,7 +460,7 @@ private struct BreakRow: View {
         .padding(.vertical, 8)
         .background(.primary.opacity(hovering ? 0.10 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.primary.opacity(0.07), lineWidth: 0.75))
-        .onHover { hovering = $0 }
+        .onHoverAlways { hovering = $0 }
     }
 }
 

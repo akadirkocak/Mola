@@ -117,7 +117,7 @@ struct BigRoundButton: View {
             .contentShape(Circle())
         }
         .buttonStyle(PressScaleStyle())
-        .onHover { inside in
+        .onHoverAlways { inside in
             withAnimation(reducedMotion ? nil : .spring(duration: 0.3)) { hovering = inside }
         }
     }
@@ -263,7 +263,25 @@ struct SoftButtonStyle: ButtonStyle {
     var small = false
 
     func makeBody(configuration: Configuration) -> some View {
-        let filled = colors != nil
+        SoftButtonBody(configuration: configuration, style: self)
+    }
+}
+
+/// Butonun çizimi; fare üzerindeyken parlaklaşır.
+private struct SoftButtonBody: View {
+    let configuration: ButtonStyle.Configuration
+    let style: SoftButtonStyle
+
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var hovering = false
+
+    var body: some View {
+        let filled = style.colors != nil
+        let onDark = style.onDark
+        let compact = style.compact
+        let small = style.small
+        let circular = style.circular
+        let hover = hovering && isEnabled
         let shape = Capsule()
         configuration.label
             .font(.system(size: small ? 11.5 : (compact ? 12.5 : 14.5), weight: .semibold))
@@ -271,21 +289,32 @@ struct SoftButtonStyle: ButtonStyle {
             .padding(.horizontal, circular ? (compact ? 8 : 11) : (small ? 9 : (compact ? 10 : 16)))
             .padding(.vertical, small ? 4 : (compact ? (circular ? 8 : 6) : 10))
             .background {
-                if let colors {
+                if let colors = style.colors {
                     shape.fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
                     shape.fill(LinearGradient(colors: [.white.opacity(0.4), .clear], startPoint: .top, endPoint: .center))
                         .blendMode(.softLight)
+                    shape.fill(.white.opacity(hover ? 0.16 : 0))
                 } else {
-                    shape.fill(onDark ? Color.white.opacity(0.15) : Color.primary.opacity(0.07))
+                    shape.fill(onDark ? Color.white.opacity(hover ? 0.28 : 0.15) : Color.primary.opacity(hover ? 0.15 : 0.07))
                 }
             }
-            .overlay(shape.strokeBorder(filled || onDark ? Color.white.opacity(0.3) : Color.primary.opacity(0.08), lineWidth: 0.75))
-            .shadow(color: (colors?[min(1, (colors?.count ?? 1) - 1)] ?? .clear).opacity(0.35), radius: 6, y: 2)
+            .overlay(
+                shape.strokeBorder(
+                    filled || onDark ? Color.white.opacity(hover ? 0.55 : 0.3) : Color.primary.opacity(hover ? 0.18 : 0.08),
+                    lineWidth: 0.75
+                )
+            )
+            .shadow(
+                color: (style.colors?[min(1, (style.colors?.count ?? 1) - 1)] ?? .clear).opacity(hover ? 0.55 : 0.35),
+                radius: hover ? 9 : 6, y: 2
+            )
             .opacity(configuration.isPressed ? 0.7 : 1)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed ? 0.97 : (hover && filled ? 1.02 : 1))
             .animation(.spring(duration: 0.2), value: configuration.isPressed)
+            .animation(.easeOut(duration: 0.14), value: hover)
             .contentShape(shape)
             .focusEffectDisabled()
+            .onHoverAlways { hovering = $0 }
     }
 }
 

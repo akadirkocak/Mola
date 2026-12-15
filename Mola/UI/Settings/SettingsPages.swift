@@ -218,6 +218,7 @@ private struct ExerciseRow: View {
                 pickingSymbol = true
             } label: {
                 GlossyIcon(symbol: exercise.symbol, theme: theme, size: 26)
+                    .hoverHighlight(RoundedRectangle(cornerRadius: 7, style: .continuous), scale: 1.12, strength: 0)
             }
             .buttonStyle(.plain)
             .help("İkonu değiştir")
@@ -236,6 +237,7 @@ private struct ExerciseRow: View {
                                     exercise.symbol == symbol ? AnyShapeStyle(theme.gradient) : AnyShapeStyle(.primary.opacity(0.06)),
                                     in: RoundedRectangle(cornerRadius: 8, style: .continuous)
                                 )
+                                .hoverHighlight(RoundedRectangle(cornerRadius: 8, style: .continuous), scale: 1.06, strength: 0.1)
                         }
                         .buttonStyle(.plain)
                     }

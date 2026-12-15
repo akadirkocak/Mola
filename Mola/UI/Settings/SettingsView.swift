@@ -265,6 +265,7 @@ struct BreaksSettingsPage: View {
                         )
                         .overlay(Capsule().strokeBorder(selected ? type.theme.primary.opacity(0.7) : .clear, lineWidth: 1.5))
                         .contentShape(Capsule())
+                        .hoverHighlight(Capsule(), strength: selected ? 0.04 : 0.08)
                     }
                     .buttonStyle(.plain)
                     .focusable(false)
@@ -405,6 +406,7 @@ private struct BreakTypeEditor: View {
                                     .overlay(Circle().strokeBorder(.white.opacity(0.6), lineWidth: 1))
                                     .padding(3)
                                     .overlay(Circle().strokeBorder(type.theme == theme ? theme.primary : .clear, lineWidth: 2))
+                                    .hoverHighlight(Circle(), scale: 1.12, strength: 0)
                             }
                             .buttonStyle(.plain)
                             .help(Text(theme.name))
@@ -425,6 +427,7 @@ private struct BreakTypeEditor: View {
                                         type.symbol == symbol ? AnyShapeStyle(type.theme.gradient) : AnyShapeStyle(.primary.opacity(0.06)),
                                         in: RoundedRectangle(cornerRadius: 8, style: .continuous)
                                     )
+                                    .hoverHighlight(RoundedRectangle(cornerRadius: 8, style: .continuous), scale: 1.06, strength: 0.1)
                             }
                             .buttonStyle(.plain)
                         }
