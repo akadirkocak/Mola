@@ -95,18 +95,21 @@ struct BigRoundButton: View {
     var symbol: String
     var colors: [Color]
     var size: CGFloat = 96
+    /// Nabız halkası yalnızca buton gerçekten ekrandayken döner; gizli pencerede işlemci harcamaz.
+    var pulsing = true
     var action: () -> Void
 
     @ReducedMotion private var reducedMotion
     @State private var hovering = false
-    @State private var pulse = false
 
     var body: some View {
         Button(action: action) {
             ZStack {
-                Circle()
-                    .fill(colors[min(1, colors.count - 1)].opacity(pulse ? 0.0 : 0.35))
-                    .scaleEffect(pulse ? 1.35 : 1.0)
+                if pulsing, !reducedMotion {
+                    PulseRing(color: colors[min(1, colors.count - 1)])
+                } else {
+                    Circle().fill(colors[min(1, colors.count - 1)].opacity(0.22))
+                }
                 GlossyIcon(symbol: symbol, colors: colors, size: size, circular: true)
                     .scaleEffect(hovering ? 1.05 : 1)
             }
@@ -117,10 +120,21 @@ struct BigRoundButton: View {
         .onHover { inside in
             withAnimation(reducedMotion ? nil : .spring(duration: 0.3)) { hovering = inside }
         }
-        .onAppear {
-            guard !reducedMotion else { return }
-            withAnimation(.easeOut(duration: 2.4).repeatForever(autoreverses: false)) { pulse = true }
-        }
+    }
+}
+
+/// Dışa doğru büyüyüp sönen halka. Görünümden kaldırılınca animasyon da biter.
+private struct PulseRing: View {
+    var color: Color
+    @State private var pulse = false
+
+    var body: some View {
+        Circle()
+            .fill(color.opacity(pulse ? 0.0 : 0.35))
+            .scaleEffect(pulse ? 1.35 : 1.0)
+            .onAppear {
+                withAnimation(.easeOut(duration: 2.4).repeatForever(autoreverses: false)) { pulse = true }
+            }
     }
 }
 

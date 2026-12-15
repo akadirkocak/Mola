@@ -165,6 +165,9 @@ enum DebugTools {
             }
             panel.orderFrontRegardless()
             testWindows.append(panel)
+        case "hidetest":
+            // Test penceresini gizler ama canlı bırakır (menü paneli kapandığındaki durum).
+            testWindows.forEach { $0.orderOut(nil) }
         case "settings":
             app.showSettings(parts.count > 1 ? SettingsPage(rawValue: parts[1]) : nil)
         case "click":

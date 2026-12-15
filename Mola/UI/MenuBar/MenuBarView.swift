@@ -51,6 +51,8 @@ struct MenuBarView: View {
     @Environment(\.dismiss) private var dismiss
     @ReducedMotion private var reducedMotion
     @State private var panelAnchor = PanelAnchor()
+    /// Panel penceresi gerçekten ekranda mı. Kapalıyken animasyonlar durur.
+    @State private var panelVisible = false
 
     private var scheduler: BreakScheduler { app.scheduler }
 
@@ -83,7 +85,11 @@ struct MenuBarView: View {
         }
         .frame(width: Self.width)
         .background { panelBackground }
-        .background { PanelAnchorView(anchor: panelAnchor) }
+        .background { PanelAnchorView(anchor: panelAnchor) { panelVisible = $0 } }
+        .transaction { transaction in
+            // Panel kapalıyken de görünüm canlı kalıyor; saniyelik güncellemeler animasyonsuz uygulanır.
+            if !panelVisible { transaction.disablesAnimations = true }
+        }
     }
 
     /// Panelin tamamını kaplayan derin gradyan; sıradaki molanın rengini hafifçe taşır.
@@ -274,7 +280,7 @@ struct MenuBarView: View {
     private var mainButton: some View {
         VStack(spacing: 2) {
             if isPausedLike {
-                BigRoundButton(symbol: "play.fill", colors: Brand.colors, size: 84) {
+                BigRoundButton(symbol: "play.fill", colors: Brand.colors, size: 84, pulsing: panelVisible) {
                     scheduler.resume()
                 }
                 Text("Devam et")
@@ -283,7 +289,8 @@ struct MenuBarView: View {
                 BigRoundButton(
                     symbol: "cup.and.saucer.fill",
                     colors: scheduler.nextBreak?.theme.colors ?? Brand.colors,
-                    size: 84
+                    size: 84,
+                    pulsing: panelVisible
                 ) {
                     scheduler.startNow()
                     closePanel()
@@ -487,14 +494,46 @@ private final class PanelAnchor {
 
 private struct PanelAnchorView: NSViewRepresentable {
     let anchor: PanelAnchor
+    var onVisibility: (Bool) -> Void
 
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
+    func makeNSView(context: Context) -> PanelAnchorNSView {
+        let view = PanelAnchorNSView()
+        view.onVisibility = onVisibility
         anchor.view = view
         return view
     }
 
-    func updateNSView(_ view: NSView, context: Context) {
+    func updateNSView(_ view: PanelAnchorNSView, context: Context) {
+        view.onVisibility = onVisibility
         anchor.view = view
+    }
+}
+
+/// Bulunduğu pencere ekranda görünür olunca / gizlenince haber verir.
+private final class PanelAnchorNSView: NSView {
+    var onVisibility: ((Bool) -> Void)?
+    private var observer: NSObjectProtocol?
+    private var lastReported: Bool?
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if let observer { NotificationCenter.default.removeObserver(observer) }
+        observer = nil
+        if let window {
+            observer = NotificationCenter.default.addObserver(
+                forName: NSWindow.didChangeOcclusionStateNotification, object: window, queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.report() }
+            }
+        }
+        report()
+    }
+
+    private func report() {
+        let visible = window?.occlusionState.contains(.visible) ?? false
+        guard visible != lastReported else { return }
+        lastReported = visible
+        // Görünüm güncellemesi sırasında durum değiştirmemek için bir sonraki turda bildirilir.
+        DispatchQueue.main.async { [weak self] in self?.onVisibility?(visible) }
     }
 }
