@@ -8,9 +8,16 @@ final class StatsStore {
 
     private(set) var days: [String: DayStats] = [:]
     @ObservationIgnored private let fileURL: URL
+    @ObservationIgnored private let inMemory: Bool
     @ObservationIgnored private let calendar = Calendar.current
 
-    init(fileURL: URL? = nil) {
+    /// `inMemory`: dosya okunmaz ve yazılmaz (testler ve görünüm dökümü için).
+    init(fileURL: URL? = nil, inMemory: Bool = false) {
+        self.inMemory = inMemory
+        if inMemory {
+            self.fileURL = URL(fileURLWithPath: "/dev/null")
+            return
+        }
         if let fileURL {
             self.fileURL = fileURL
         } else {
@@ -79,6 +86,7 @@ final class StatsStore {
     }
 
     private func save() {
+        guard !inMemory else { return }
         if let data = try? JSONEncoder().encode(days) {
             try? data.write(to: fileURL, options: .atomic)
         }

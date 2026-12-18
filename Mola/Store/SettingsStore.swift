@@ -5,7 +5,7 @@ import Observation
 @Observable
 final class SettingsStore {
     private static let key = "settings.v1"
-    private let defaults: UserDefaults
+    private let defaults: KeyValueStore
 
     var value: AppSettings {
         didSet {
@@ -18,7 +18,7 @@ final class SettingsStore {
     /// Ayar değişince çağrılır (dock ikonu gibi yan etkiler için).
     @ObservationIgnored var onChange: ((AppSettings, AppSettings) -> Void)?
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: KeyValueStore = UserDefaults.standard) {
         self.defaults = defaults
         if let data = defaults.data(forKey: Self.key),
            let decoded = try? JSONDecoder().decode(AppSettings.self, from: data),

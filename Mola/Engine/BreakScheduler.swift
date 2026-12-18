@@ -50,7 +50,7 @@ final class BreakScheduler {
     @ObservationIgnored var isAwayProvider: () -> Bool = { false }
     @ObservationIgnored var playSound: (String) -> Void = { _ in }
 
-    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let defaults: KeyValueStore
     @ObservationIgnored private var lastTick: Date
     @ObservationIgnored private var finishDeadline: Date?
     @ObservationIgnored private var exerciseBag: [ExerciseCategory: [UUID]] = [:]
@@ -58,7 +58,7 @@ final class BreakScheduler {
 
     private static let pauseKey = "pausedUntil"
 
-    init(settings: SettingsStore, stats: StatsStore, defaults: UserDefaults = .standard, now: Date = Date()) {
+    init(settings: SettingsStore, stats: StatsStore, defaults: KeyValueStore = UserDefaults.standard, now: Date = Date()) {
         self.settings = settings
         self.stats = stats
         self.defaults = defaults

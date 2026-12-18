@@ -230,15 +230,13 @@ private struct Rig {
     var idle: TimeInterval = 0
 
     init(configure: (inout AppSettings) -> Void = { _ in }) {
-        let suite = "app.mola.selftest.\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
+        // Bellekte çalışır: test diskte ayar dosyası bırakmaz.
+        let defaults = MemoryStore()
         settings = SettingsStore(defaults: defaults)
         var value = settings.value
         configure(&value)
         settings.value = value
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("mola-selftest-\(UUID().uuidString).json")
-        stats = StatsStore(fileURL: file)
+        stats = StatsStore(inMemory: true)
         // Çarşamba 10:00, yerel saat
         var parts = DateComponents()
         parts.year = 2026; parts.month = 12; parts.day = 16; parts.hour = 10
@@ -451,6 +449,7 @@ enum SelfTest {
         check(stats.lastSevenDays().count == 7, "son 7 gün 7 satır")
         let reloaded = StatsStore(fileURL: file)
         check(reloaded.today.taken == 1, "dosyadan geri okunur")
+        try? FileManager.default.removeItem(at: file)   // tek gerçek dosya; iş bitince silinir
 
         print("12) Dil değişimi")
         var german = Defaults.settings()

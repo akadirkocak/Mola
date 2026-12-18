@@ -31,12 +31,10 @@ final class AppState {
         #if DEBUG
         if CommandLine.arguments.contains("--snapshot") || CommandLine.arguments.contains("--sandbox") {
             // Görünüm dökümü ve testler gerçek ayarlara ve istatistiğe dokunmaz.
-            let suite = "app.mola.snapshot"
-            let defaults = UserDefaults(suiteName: suite)!
-            defaults.removePersistentDomain(forName: suite)
-            settings = SettingsStore(defaults: defaults)
-            stats = StatsStore(fileURL: FileManager.default.temporaryDirectory.appendingPathComponent("mola-snapshot-\(UUID().uuidString).json"))
-            scheduler = BreakScheduler(settings: settings, stats: stats, defaults: defaults)
+            let store = MemoryStore()
+            settings = SettingsStore(defaults: store)
+            stats = StatsStore(inMemory: true)
+            scheduler = BreakScheduler(settings: settings, stats: stats, defaults: store)
             return
         }
         #endif
